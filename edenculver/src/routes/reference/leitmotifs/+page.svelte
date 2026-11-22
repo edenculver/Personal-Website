@@ -343,14 +343,14 @@
 <Page title="EdenCulver.net > Reference > Undertale/Deltarune Leitmotifs Graph">
 	<div class="border-b-2 {borderSoft} flex flex-col flex-1">
 		<div class="min-h-0 flex-1 flex">
-			<div class="w-[20vw] min-w-70 max-w-100 min-h-0 flex-1 flex flex-col gap-3">
+			<div class="w-[20vw] min-w-70 max-w-100 min-h-0 flex flex-col gap-3 flex-1">
 				{#if selectedNodeType === "l"}
 					<LeitmotifInfo
 						name={selectedNode.name}
 						subleitmotifs={selectedNode.subleitmotifs}
 						description={selectedNode.description}
 					/>
-					<div class="ml-6 mr-3 min-h-0 flex-1 flex flex-col gap-2 overflow-y-auto">
+					<div class="ml-6 mr-3 min-h-0 max-h-80 flex flex-col gap-2 flex-1 overflow-y-auto">
 						{#each linkedNodes() as linkedSong}
 							<button
 								class="hover:underline text-left leading-tight cursor-pointer"
@@ -366,7 +366,7 @@
 						gameTitle={selectedNode.gameTitle}
 						trackNumber={selectedNode.trackNumber}
 					/>
-					<div class="min-h-0 p-4 {bgSelectedSecondary} flex flex-col gap-5 overflow-y-auto">
+					<div class="min-h-0 max-h-150 p-4 {bgSelectedSecondary} flex flex-col gap-5 overflow-y-auto">
 						{#if linkedNodes().length}
 							{#each linkedNodes() as linkedLeitmotif}
 								{#if linkedLeitmotif.subleitmotifs}
