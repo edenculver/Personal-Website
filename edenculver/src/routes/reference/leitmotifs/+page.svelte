@@ -10,7 +10,6 @@
 	} from "$lib/colorClasses";
 	import LeitmotifInfo from "$lib/components/LeitmotifInfo.svelte";
 	import { onMount } from "svelte";
-	import Page from "$lib/components/Page.svelte";
 	import SongInfo from "$lib/components/SongInfo.svelte";
 	import type { PageProps } from "./$types";
 
@@ -190,7 +189,11 @@
 			.attr("r", (d) => d.r)
 			.on("click", (event, d) => selectSong(d))
 			.call(
-				d3.drag<SVGCircleElement, unknown>().on("start", dragStarted).on("drag", dragged).on("end", dragEnded),
+				d3
+					.drag<SVGCircleElement, unknown>()
+					.on("start", dragStarted)
+					.on("drag", dragged)
+					.on("end", dragEnded),
 			);
 		vSongs.append("title").text((d) => d.numberTitle);
 
@@ -206,7 +209,11 @@
 			.on("load", (event, d) => setSpriteDimensions(event.target, d))
 			.on("click", (event, d) => selectLeitmotif(d))
 			.call(
-				d3.drag<SVGImageElement, unknown>().on("start", dragStarted).on("drag", dragged).on("end", dragEnded),
+				d3
+					.drag<SVGImageElement, unknown>()
+					.on("start", dragStarted)
+					.on("drag", dragged)
+					.on("end", dragEnded),
 			);
 		vLeitmotifs.append("title").text((d) => d.name);
 
@@ -257,15 +264,21 @@
 
 	$effect(() => {
 		// remove highlights
-		document.querySelectorAll(".animate-highlightnode, .animate-highlightlink").forEach((el) => {
-			el.classList.remove("animate-highlightnode", "animate-highlightlink");
-		});
+		document
+			.querySelectorAll(".animate-highlightnode, .animate-highlightlink")
+			.forEach((el) => {
+				el.classList.remove("animate-highlightnode", "animate-highlightlink");
+			});
 
 		// highlight selected node and links
 		if (selectedNodeType) {
-			document.querySelector(`[id='${selectedNode.id}']`)?.classList.add("animate-highlightnode");
 			document
-				.querySelectorAll(`[data-source='${selectedNode.id}'], [data-target='${selectedNode.id}']`)
+				.querySelector(`[id='${selectedNode.id}']`)
+				?.classList.add("animate-highlightnode");
+			document
+				.querySelectorAll(
+					`[data-source='${selectedNode.id}'], [data-target='${selectedNode.id}']`,
+				)
 				?.forEach((el) => {
 					el.classList.add("animate-highlightlink");
 				});
@@ -332,7 +345,9 @@
 	}
 
 	function getAudioSrc(dir: string, ...file: string[]) {
-		return `/audio/leitmotifs/${dir}/${file.join(" ")}.mp3`.replaceAll('"', "-").replaceAll("?", "-");
+		return `/audio/leitmotifs/${dir}/${file.join(" ")}.mp3`
+			.replaceAll('"', "-")
+			.replaceAll("?", "-");
 	}
 
 	function toggleMenu() {
@@ -340,100 +355,68 @@
 	}
 </script>
 
-<Page title="EdenCulver.net > Reference > Undertale/Deltarune Leitmotifs Graph">
-	<div class="border-b-2 {borderSoft} flex flex-col flex-1">
-		<div class="min-h-0 flex-1 flex">
-			<div class="w-[20vw] min-w-70 max-w-100 min-h-0 flex flex-col gap-3 flex-1">
-				{#if selectedNodeType === "l"}
-					<LeitmotifInfo
-						name={selectedNode.name}
-						subleitmotifs={selectedNode.subleitmotifs}
-						description={selectedNode.description}
-					/>
-					<div class="ml-6 mr-3 min-h-0 max-h-80 flex flex-col gap-2 flex-1 overflow-y-auto">
-						{#each linkedNodes() as linkedSong}
-							<button
-								class="hover:underline text-left leading-tight cursor-pointer"
-								onclick={() => selectSong(linkedSong)}
-							>
-								{linkedSong.numberTitle}
-							</button>
-						{/each}
-					</div>
-				{:else if selectedNodeType === "s"}
-					<SongInfo
-						title={selectedNode.title}
-						gameTitle={selectedNode.gameTitle}
-						trackNumber={selectedNode.trackNumber}
-					/>
-					<div class="min-h-0 max-h-150 p-4 {bgSelectedSecondary} flex flex-col gap-5 overflow-y-auto">
-						{#if linkedNodes().length}
-							{#each linkedNodes() as linkedLeitmotif}
-								{#if linkedLeitmotif.subleitmotifs}
-									{#each data.links.find((link) => link.leitmotif === linkedLeitmotif.id && link.song === selectedNode.id).subleitmotifs as linkedSubleitmotif}
-										<div class="flex flex-col gap-1">
-											<button
-												class="mb-1 text-left font-bold leading-tight hover:underline cursor-pointer"
-												onclick={() => selectLeitmotif(linkedLeitmotif)}
-											>
-												{linkedLeitmotif.name}
-												{linkedSubleitmotif}
-											</button>
-											<div class="flex items-center">
-												<p class="w-16 text-xs">Identity</p>
-												{#key `${linkedLeitmotif.name} ${linkedSubleitmotif}`}
-													<audio class="w-full" controls>
-														<source
-															src={getAudioSrc(
-																linkedLeitmotif.name,
-																linkedLeitmotif.name,
-																linkedSubleitmotif,
-															)}
-														/>
-													</audio>
-												{/key}
-											</div>
-											<div class="flex items-center">
-												<p class="w-16 text-xs">Snippet</p>
-												{#key `${linkedLeitmotif.name} ${linkedSubleitmotif} ${selectedNode.numberTitle}`}
-													<audio class="w-full" controls>
-														<source
-															src={getAudioSrc(
-																linkedLeitmotif.name,
-																linkedSubleitmotif,
-																selectedNode.numberTitle,
-															)}
-														/>
-													</audio>
-												{/key}
-											</div>
-										</div>
-									{/each}
-								{:else}
+<div class="border-b-2 {borderSoft} flex flex-col flex-1">
+	<div class="min-h-0 flex-1 flex">
+		<div class="w-[20vw] min-w-70 max-w-100 min-h-0 flex flex-col gap-3 flex-1">
+			{#if selectedNodeType === "l"}
+				<LeitmotifInfo
+					name={selectedNode.name}
+					subleitmotifs={selectedNode.subleitmotifs}
+					description={selectedNode.description}
+				/>
+				<div class="ml-6 mr-3 min-h-0 max-h-80 flex flex-col gap-2 flex-1 overflow-y-auto">
+					{#each linkedNodes() as linkedSong}
+						<button
+							class="hover:underline text-left leading-tight cursor-pointer"
+							onclick={() => selectSong(linkedSong)}
+						>
+							{linkedSong.numberTitle}
+						</button>
+					{/each}
+				</div>
+			{:else if selectedNodeType === "s"}
+				<SongInfo
+					title={selectedNode.title}
+					gameTitle={selectedNode.gameTitle}
+					trackNumber={selectedNode.trackNumber}
+				/>
+				<div
+					class="min-h-0 max-h-150 p-4 {bgSelectedSecondary} flex flex-col gap-5 overflow-y-auto"
+				>
+					{#if linkedNodes().length}
+						{#each linkedNodes() as linkedLeitmotif}
+							{#if linkedLeitmotif.subleitmotifs}
+								{#each data.links.find((link) => link.leitmotif === linkedLeitmotif.id && link.song === selectedNode.id).subleitmotifs as linkedSubleitmotif}
 									<div class="flex flex-col gap-1">
 										<button
 											class="mb-1 text-left font-bold leading-tight hover:underline cursor-pointer"
 											onclick={() => selectLeitmotif(linkedLeitmotif)}
 										>
 											{linkedLeitmotif.name}
+											{linkedSubleitmotif}
 										</button>
 										<div class="flex items-center">
 											<p class="w-16 text-xs">Identity</p>
-											{#key linkedLeitmotif.name}
+											{#key `${linkedLeitmotif.name} ${linkedSubleitmotif}`}
 												<audio class="w-full" controls>
 													<source
-														src={getAudioSrc(linkedLeitmotif.name, linkedLeitmotif.name)}
+														src={getAudioSrc(
+															linkedLeitmotif.name,
+															linkedLeitmotif.name,
+															linkedSubleitmotif,
+														)}
 													/>
 												</audio>
 											{/key}
 										</div>
 										<div class="flex items-center">
 											<p class="w-16 text-xs">Snippet</p>
-											{#key `${linkedLeitmotif.name} ${selectedNode.numberTitle}`}
+											{#key `${linkedLeitmotif.name} ${linkedSubleitmotif} ${selectedNode.numberTitle}`}
 												<audio class="w-full" controls>
 													<source
 														src={getAudioSrc(
 															linkedLeitmotif.name,
+															linkedSubleitmotif,
 															selectedNode.numberTitle,
 														)}
 													/>
@@ -441,93 +424,128 @@
 											{/key}
 										</div>
 									</div>
-								{/if}
-							{/each}
-						{:else}
-							<p>None</p>
-						{/if}
-					</div>
-				{/if}
-				<div class="m-3 mt-auto flex flex-col gap-2">
-					<label class="flex items-center">
-						<p class="w-28">Leitmotif:</p>
-						<select
-							class="border {borderStrong} {borderClickablePrimary} rounded-sm w-full p-2"
-							bind:value={dropdownSelectedLeitmotif}
-						>
-							<option value="x">---</option>
-							{#each data.leitmotifs as leitmotif}
-								<option value={leitmotif.id}>{leitmotif.name}</option>
-							{/each}
-						</select>
-					</label>
-					<label class="flex items-center">
-						<p class="w-28">Song:</p>
-						<select
-							class="border {borderStrong} {borderClickablePrimary} rounded-sm w-full p-2"
-							bind:value={dropdownSelectedSong}
-						>
-							<option value="x">---</option>
-							{#each data.songs as song}
-								<option value={song.id}>{getNumberTitle(song)}</option>
-							{/each}
-						</select>
-					</label>
+								{/each}
+							{:else}
+								<div class="flex flex-col gap-1">
+									<button
+										class="mb-1 text-left font-bold leading-tight hover:underline cursor-pointer"
+										onclick={() => selectLeitmotif(linkedLeitmotif)}
+									>
+										{linkedLeitmotif.name}
+									</button>
+									<div class="flex items-center">
+										<p class="w-16 text-xs">Identity</p>
+										{#key linkedLeitmotif.name}
+											<audio class="w-full" controls>
+												<source
+													src={getAudioSrc(
+														linkedLeitmotif.name,
+														linkedLeitmotif.name,
+													)}
+												/>
+											</audio>
+										{/key}
+									</div>
+									<div class="flex items-center">
+										<p class="w-16 text-xs">Snippet</p>
+										{#key `${linkedLeitmotif.name} ${selectedNode.numberTitle}`}
+											<audio class="w-full" controls>
+												<source
+													src={getAudioSrc(
+														linkedLeitmotif.name,
+														selectedNode.numberTitle,
+													)}
+												/>
+											</audio>
+										{/key}
+									</div>
+								</div>
+							{/if}
+						{/each}
+					{:else}
+						<p>None</p>
+					{/if}
 				</div>
-			</div>
-
-			<svg bind:this={svgElement} class="border-x-2 {borderSoft} bg-black flex-1"></svg>
-
-			<div class="m-3 flex flex-col gap-1 items-start">
-				<div class="relative">
-					<button
-						class="rounded-sm p-2 {bgClickableSecondary}"
-						title="Simulation parameters"
-						onclick={toggleMenu}
+			{/if}
+			<div class="m-3 mt-auto flex flex-col gap-2">
+				<label class="flex items-center">
+					<p class="w-28">Leitmotif:</p>
+					<select
+						class="border {borderStrong} {borderClickablePrimary} rounded-sm w-full p-2"
+						bind:value={dropdownSelectedLeitmotif}
 					>
-						<Bars3 />
-					</button>
-
-					<div
-						class="absolute right-0 border-2 {borderStrong} rounded-sm p-3 bg-white dark:bg-black flex flex-col gap-2 items-right {menuHidden
-							? ' hidden'
-							: ''}"
+						<option value="x">---</option>
+						{#each data.leitmotifs as leitmotif}
+							<option value={leitmotif.id}>{leitmotif.name}</option>
+						{/each}
+					</select>
+				</label>
+				<label class="flex items-center">
+					<p class="w-28">Song:</p>
+					<select
+						class="border {borderStrong} {borderClickablePrimary} rounded-sm w-full p-2"
+						bind:value={dropdownSelectedSong}
 					>
-						<label class="flex items-center gap-2 whitespace-nowrap">
-							X force strength:
-							<input
-								class="border {borderStrong} {borderClickablePrimary} rounded-sm px-2 py-1"
-								type="number"
-								min="0"
-								max="1"
-								step="0.001"
-								bind:value={xStrength}
-							/>
-						</label>
-
-						<label class="flex items-center gap-2 whitespace-nowrap">
-							Y force strength:
-							<input
-								class="border {borderStrong} {borderClickablePrimary} rounded-sm px-2 py-1"
-								type="number"
-								min="0"
-								max="1"
-								step="0.001"
-								bind:value={yStrength}
-							/>
-						</label>
-					</div>
-				</div>
-
-				<div class="h-1"></div>
-
-				{#each legend as game, i}
-					<div class="text-xs flex gap-2 items-center">
-						<div class="w-3 h-3 {gameColorsBG[i]}"></div>
-						<p>{game}</p>
-					</div>
-				{/each}
+						<option value="x">---</option>
+						{#each data.songs as song}
+							<option value={song.id}>{getNumberTitle(song)}</option>
+						{/each}
+					</select>
+				</label>
 			</div>
 		</div>
+
+		<svg bind:this={svgElement} class="border-x-2 {borderSoft} bg-black flex-1"></svg>
+
+		<div class="m-3 flex flex-col gap-1 items-start">
+			<div class="relative">
+				<button
+					class="rounded-sm p-2 {bgClickableSecondary}"
+					title="Simulation parameters"
+					onclick={toggleMenu}
+				>
+					<Bars3 />
+				</button>
+
+				<div
+					class="absolute right-0 border-2 {borderStrong} rounded-sm p-3 bg-white dark:bg-black flex flex-col gap-2 items-right {menuHidden
+						? ' hidden'
+						: ''}"
+				>
+					<label class="flex items-center gap-2 whitespace-nowrap">
+						X force strength:
+						<input
+							class="border {borderStrong} {borderClickablePrimary} rounded-sm px-2 py-1"
+							type="number"
+							min="0"
+							max="1"
+							step="0.001"
+							bind:value={xStrength}
+						/>
+					</label>
+
+					<label class="flex items-center gap-2 whitespace-nowrap">
+						Y force strength:
+						<input
+							class="border {borderStrong} {borderClickablePrimary} rounded-sm px-2 py-1"
+							type="number"
+							min="0"
+							max="1"
+							step="0.001"
+							bind:value={yStrength}
+						/>
+					</label>
+				</div>
+			</div>
+
+			<div class="h-1"></div>
+
+			{#each legend as game, i}
+				<div class="text-xs flex gap-2 items-center">
+					<div class="w-3 h-3 {gameColorsBG[i]}"></div>
+					<p>{game}</p>
+				</div>
+			{/each}
+		</div>
 	</div>
-</Page>
+</div>

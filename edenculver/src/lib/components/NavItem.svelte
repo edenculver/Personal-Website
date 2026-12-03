@@ -7,15 +7,18 @@
 		title: string;
 		shortTitle?: string;
 		href: string;
+		bold?: boolean;
 	}
 
-	let { children, title, shortTitle, href }: Props = $props();
+	let { children, title, shortTitle, href, bold = false }: Props = $props();
+
+	let thisIsCurrentPage = $derived(page.url.pathname === href);
 </script>
 
 <a
-	class="{bgClickableSecondary} no-underline px-3 py-2 text-sm flex gap-2 items-center {page.url.pathname === href
-		? bgSelectedSecondary
-		: ''}"
+	class="{bgClickableSecondary} no-underline px-3 py-2 {bold
+		? 'font-bold'
+		: 'text-sm'} flex gap-2 items-center {thisIsCurrentPage ? bgSelectedSecondary : ''}"
 	{href}
 >
 	{#if children}

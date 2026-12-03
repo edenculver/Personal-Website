@@ -11,7 +11,6 @@
 		textError,
 		textPrimary,
 	} from "$lib/colorClasses";
-	import Page from "$lib/components/Page.svelte";
 
 	const strictExplanation =
 		"Strict: Summarize without including address space that isn't included in the input addresses. This usually results in multiple supernets.\nLoose: Summarize to one supernet.";
@@ -25,13 +24,17 @@
 
 	// load states from sessionStorage (client-side only)
 	let mode: string = $state(browser ? window.sessionStorage.getItem("mode") || "sub" : "sub");
-	let strict: boolean = $state(browser ? window.sessionStorage.getItem("strict") === "true" : true);
+	let strict: boolean = $state(
+		browser ? window.sessionStorage.getItem("strict") === "true" : true,
+	);
 
 	let invalidInput: boolean = $state(false);
 	let ip = new IpAddress("192.168.0.1/24");
 
 	let inputAddress: string = $state("192.168.0.1/24");
-	let inputAddresses: string = $state("192.168.1.0/24\n192.168.2.0/24\n192.168.3.0 255.255.255.0");
+	let inputAddresses: string = $state(
+		"192.168.1.0/24\n192.168.2.0/24\n192.168.3.0 255.255.255.0",
+	);
 	// output fields
 	let address: string = $state("");
 	let summaryPrefixes: string = $state("");
@@ -108,11 +111,14 @@
 			broadcastAddresses = ips.map((ip) => ip.broadcastAddress);
 			addressRanges = ips.map((ip) => `${ip.firstHost} - ${ip.lastHost}`);
 			totalAddresses = ips.map(
-				(ip) => ip.totalAddresses + (ip.usableHosts ? ` (${ip.usableHosts} usable hosts)` : ""),
+				(ip) =>
+					ip.totalAddresses + (ip.usableHosts ? ` (${ip.usableHosts} usable hosts)` : ""),
 			);
 			subnetMasks = ips.map((ip) => ip.subnetMask);
 			wildcardMasks = ips.map((ip) => ip.wildcardMask);
-			addressSpaceTypes = ips.map((ip) => ip.addressSpaceType.toString().replaceAll(",", "\n"));
+			addressSpaceTypes = ips.map((ip) =>
+				ip.addressSpaceType.toString().replaceAll(",", "\n"),
+			);
 		} catch (error) {
 			invalidInput = true;
 		}
@@ -179,7 +185,9 @@
 			// invert to create subnet mask
 			let subnetMask = ~diff;
 
-			return [new IpAddress(`${IpAddress.int2addr(firstInt)} ${IpAddress.int2addr(subnetMask)}`)];
+			return [
+				new IpAddress(`${IpAddress.int2addr(firstInt)} ${IpAddress.int2addr(subnetMask)}`),
+			];
 		}
 
 		// strict mode
@@ -191,7 +199,10 @@
 		// merge contiguous/overlapping ranges
 		let rangesMerged: number[][] = [];
 		ranges.forEach((range) => {
-			if (rangesMerged.length === 0 || rangesMerged[rangesMerged.length - 1][1] + 1 < range[0]) {
+			if (
+				rangesMerged.length === 0 ||
+				rangesMerged[rangesMerged.length - 1][1] + 1 < range[0]
+			) {
 				// if this is the first range,
 				// or if the start of this range is more than 1 higher than the end of the last range
 				// (meaning they are not contiguous or overlapping),
@@ -233,90 +244,94 @@
 	}
 </script>
 
-<Page title="EdenCulver.net > Tools > IP Calculator">
-	<div class="mx-auto lg:mx-16 my-4 lg:my-10 p-4 text-sm lg:text-base flex flex-col gap-6 lg:items-start flex-1">
-		<div class="mx-auto lg:mx-0 grid grid-cols-2">
-			<button
-				class="border-y border-l {borderPrimary} rounded-l-sm px-4 py-2 {bgClickablePrimary} {mode === 'sub'
-					? bgSelectedPrimary
-					: ''}"
-				onclick={() => (mode = "sub")}
-			>
-				Subnet Mode
-			</button>
-			<button
-				class="border-y border-r {borderPrimary} rounded-r-sm px-4 py-2 {bgClickablePrimary} {mode === 'super'
-					? bgSelectedPrimary
-					: ''}"
-				onclick={() => (mode = "super")}
-			>
-				Supernet Mode
-			</button>
-		</div>
+<div
+	class="mx-auto lg:mx-16 my-4 lg:my-10 p-4 text-sm lg:text-base flex flex-col gap-6 lg:items-start flex-1"
+>
+	<div class="mx-auto lg:mx-0 grid grid-cols-2">
+		<button
+			class="border-y border-l {borderPrimary} rounded-l-sm px-4 py-2 {bgClickablePrimary} {mode ===
+			'sub'
+				? bgSelectedPrimary
+				: ''}"
+			onclick={() => (mode = "sub")}
+		>
+			Subnet Mode
+		</button>
+		<button
+			class="border-y border-r {borderPrimary} rounded-r-sm px-4 py-2 {bgClickablePrimary} {mode ===
+			'super'
+				? bgSelectedPrimary
+				: ''}"
+			onclick={() => (mode = "super")}
+		>
+			Supernet Mode
+		</button>
+	</div>
 
-		{#if mode === "sub"}
+	{#if mode === "sub"}
+		<label class="flex flex-col gap-1">
+			<p>IP address with CIDR or mask:</p>
+			<input
+				class="border w-full lg:w-100 p-3 font-mono {invalidInput
+					? `${borderError} ${textError}`
+					: 'border-black dark:border-white ' + textPrimary}"
+				type="text"
+				maxlength="100"
+				bind:value={inputAddress}
+			/>
+		</label>
+
+		<div class="grid grid-cols-[auto_auto] gap-4">
+			{#each btns as btn}
+				<button
+					class="border {borderPrimary} rounded-sm px-4 py-2 {bgClickablePrimary}"
+					onclick={btn.function}
+				>
+					{btn.text}
+				</button>
+			{/each}
+		</div>
+	{:else}
+		<div class="flex flex-col gap-4">
 			<label class="flex flex-col gap-1">
-				<p>IP address with CIDR or mask:</p>
-				<input
+				<p>IP addresses with CIDR or mask:</p>
+				<textarea
+					id="inputAddresses"
 					class="border w-full lg:w-100 p-3 font-mono {invalidInput
 						? `${borderError} ${textError}`
 						: 'border-black dark:border-white ' + textPrimary}"
-					type="text"
-					maxlength="100"
-					bind:value={inputAddress}
-				/>
+					rows="4"
+					bind:value={inputAddresses}></textarea>
 			</label>
-
-			<div class="grid grid-cols-[auto_auto] gap-4">
-				{#each btns as btn}
-					<button
-						class="border {borderPrimary} rounded-sm px-4 py-2 {bgClickablePrimary}"
-						onclick={btn.function}
-					>
-						{btn.text}
-					</button>
-				{/each}
-			</div>
-		{:else}
-			<div class="flex flex-col gap-4">
-				<label class="flex flex-col gap-1">
-					<p>IP addresses with CIDR or mask:</p>
-					<textarea
-						id="inputAddresses"
-						class="border w-full lg:w-100 p-3 font-mono {invalidInput
-							? `${borderError} ${textError}`
-							: 'border-black dark:border-white ' + textPrimary}"
-						rows="4"
-						bind:value={inputAddresses}></textarea>
-				</label>
-				<label class="flex gap-3 mt-3" title={strictExplanation}>
-					Strict?
-					<input class={accent} type="checkbox" bind:checked={strict} />
-				</label>
-				<div>Summary prefix{strict ? "(es)" : ""}:</div>
-				<div class="{textPrimary} ml-3 font-mono whitespace-pre-line">{summaryPrefixes}</div>
-			</div>
-		{/if}
-
-		<div class="overflow-x-auto">
-			<table>
-				<tbody>
-					{#if mode === "sub"}
-						<tr>
-							<td class="border {borderSoft} px-4 py-3 font-bold">IP Address</td>
-							<td class="border {borderSoft} px-4 py-3 font-mono">{address}</td>
-						</tr>
-					{/if}
-					{#each tableRows as row}
-						<tr>
-							<td class="border {borderSoft} px-4 py-3 font-bold">{row.label}</td>
-							{#each row.cols as col}
-								<td class="border {borderSoft} px-4 py-3 font-mono whitespace-pre-line">{col}</td>
-							{/each}
-						</tr>
-					{/each}
-				</tbody>
-			</table>
+			<label class="flex gap-3 mt-3" title={strictExplanation}>
+				Strict?
+				<input class={accent} type="checkbox" bind:checked={strict} />
+			</label>
+			<div>Summary prefix{strict ? "(es)" : ""}:</div>
+			<div class="{textPrimary} ml-3 font-mono whitespace-pre-line">{summaryPrefixes}</div>
 		</div>
+	{/if}
+
+	<div class="overflow-x-auto">
+		<table>
+			<tbody>
+				{#if mode === "sub"}
+					<tr>
+						<td class="border {borderSoft} px-4 py-3 font-bold">IP Address</td>
+						<td class="border {borderSoft} px-4 py-3 font-mono">{address}</td>
+					</tr>
+				{/if}
+				{#each tableRows as row}
+					<tr>
+						<td class="border {borderSoft} px-4 py-3 font-bold">{row.label}</td>
+						{#each row.cols as col}
+							<td class="border {borderSoft} px-4 py-3 font-mono whitespace-pre-line">
+								{col}
+							</td>
+						{/each}
+					</tr>
+				{/each}
+			</tbody>
+		</table>
 	</div>
-</Page>
+</div>

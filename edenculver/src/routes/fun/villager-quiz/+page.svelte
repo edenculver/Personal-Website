@@ -2,7 +2,6 @@
 	import bank from "$lib/villager_quiz.json";
 	import click_stereo from "$lib/assets/click_stereo.ogg";
 	import McButton from "$lib/components/McButton.svelte";
-	import Page from "$lib/components/Page.svelte";
 
 	let audioPlayer: HTMLAudioElement;
 	let qIndex = $state(-1);
@@ -34,7 +33,9 @@
 	});
 	let biome = $derived(findWinner("b").substring(1));
 	let profession = $derived(findWinner("p").substring(1).replace("StoneMason", "Stone Mason"));
-	let src = $derived(`https://minecraft.wiki/images/${biome}_${profession.replace("Stone Mason", "Mason")}.png`);
+	let src = $derived(
+		`https://minecraft.wiki/images/${biome}_${profession.replace("Stone Mason", "Mason")}.png`,
+	);
 
 	function click() {
 		audioPlayer.volume = 0.5;
@@ -99,26 +100,26 @@
 
 <audio bind:this={audioPlayer} src={click_stereo}></audio>
 
-<Page title="EdenCulver.net > Fun > Which Minecraft Villager Are You?">
-	<div class="bg-[url('/images/villager-quiz/darkdirt.png')] text-sm lg:text-base flex flex-col flex-1">
-		<div
-			class="mx-auto w-full max-w-5xl p-8 bg-white text-center text-black flex flex-col gap-4 items-center flex-1"
-		>
-			{#if qIndex === -1}
-				<McButton onclick={start}>Start</McButton>
-			{:else if qIndex === 12}
-				<p class="text-base lg:text-lg">You are:</p>
-				<p class="text-xl lg:text-2xl font-bold">{biome} {profession}</p>
-				<img class="h-100" {src} alt="Minecraft Villager." />
-				<McButton onclick={share}>Share (copy to clipboard)</McButton>
-				<McButton onclick={restart}>Take the quiz again!</McButton>
-			{:else}
-				<p class="mb-4 text-base lg:text-lg">{qIndex + 1}. {bank[qIndex].text}</p>
-				<McButton onclick={() => answer(bank[qIndex].a.score)}>{bank[qIndex].a.text}</McButton>
-				<McButton onclick={() => answer(bank[qIndex].b.score)}>{bank[qIndex].b.text}</McButton>
-				<McButton onclick={() => answer(bank[qIndex].c.score)}>{bank[qIndex].c.text}</McButton>
-				<McButton onclick={() => answer(bank[qIndex].d.score)}>{bank[qIndex].d.text}</McButton>
-			{/if}
-		</div>
+<div
+	class="bg-[url('/images/villager-quiz/darkdirt.png')] text-sm lg:text-base flex flex-col flex-1"
+>
+	<div
+		class="mx-auto w-full max-w-5xl p-8 bg-white text-center text-black flex flex-col gap-4 items-center flex-1"
+	>
+		{#if qIndex === -1}
+			<McButton onclick={start}>Start</McButton>
+		{:else if qIndex === 12}
+			<p class="text-base lg:text-lg">You are:</p>
+			<p class="text-xl lg:text-2xl font-bold">{biome} {profession}</p>
+			<img class="h-100" {src} alt="Minecraft Villager." />
+			<McButton onclick={share}>Share (copy to clipboard)</McButton>
+			<McButton onclick={restart}>Take the quiz again!</McButton>
+		{:else}
+			<p class="mb-4 text-base lg:text-lg">{qIndex + 1}. {bank[qIndex].text}</p>
+			<McButton onclick={() => answer(bank[qIndex].a.score)}>{bank[qIndex].a.text}</McButton>
+			<McButton onclick={() => answer(bank[qIndex].b.score)}>{bank[qIndex].b.text}</McButton>
+			<McButton onclick={() => answer(bank[qIndex].c.score)}>{bank[qIndex].c.text}</McButton>
+			<McButton onclick={() => answer(bank[qIndex].d.score)}>{bank[qIndex].d.text}</McButton>
+		{/if}
 	</div>
-</Page>
+</div>
