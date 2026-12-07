@@ -2,7 +2,6 @@
 	import { afterNavigate } from "$app/navigation";
 	import "../app.css";
 	import BookOpen from "svelte-heros-v2/BookOpen.svelte";
-	import { bgClickableSecondary, borderSoft, textSecondary } from "$lib/colorClasses";
 	import { browser } from "$app/environment";
 	import CalendarDays from "svelte-heros-v2/CalendarDays.svelte";
 	import ChevronDoubleLeft from "svelte-heros-v2/ChevronDoubleLeft.svelte";
@@ -24,7 +23,7 @@
 
 	const navPaneWidth = "w-40 lg:w-64";
 
-	let bodyDiv;
+	let bodyDiv: HTMLDivElement;
 
 	// reset scroll position when switching pages
 	afterNavigate(() => {
@@ -61,11 +60,11 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="h-dvh bg-white dark:bg-black text-black dark:text-white flex">
+<div class="h-dvh p-2 bg-eplighter dark:bg-epdarker text-epdarkest dark:text-eplightest flex gap-2">
 	<div
-		class="{borderSoft} {navPaneVisible
-			? `border-r-2 ${navPaneWidth}`
-			: 'w-0'} flex flex-col transition-all duration-100 ease-in-out overflow-hidden"
+		class="rounded-sm {navPaneVisible
+			? navPaneWidth
+			: 'w-0'} bg-eplightest dark:bg-epdarkest flex flex-col transition-all duration-100 ease-in-out overflow-hidden"
 	>
 		<div class={navPaneWidth}>
 			<NavItem title="EdenCulver.net" href="/" bold={true}>
@@ -140,9 +139,12 @@
 		</div>
 	</div>
 
-	<div bind:this={bodyDiv} class="min-h-0 flex flex-col flex-1 overflow-y-auto">
-		<header class="border-b-2 {borderSoft} p-2 flex gap-3 items-center">
-			<button class="rounded-sm p-2 {bgClickableSecondary}" onclick={toggleNavPane}>
+	<div bind:this={bodyDiv} class="min-h-0 flex flex-col gap-2 flex-1 overflow-y-auto">
+		<header class="rounded-sm p-2 bg-eplightest dark:bg-epdarkest flex gap-3 items-center">
+			<button
+				class="rounded-sm p-2 hover:bg-eplight dark:hover:bg-epdark duration-100"
+				onclick={toggleNavPane}
+			>
 				{#if navPaneVisible}
 					<ChevronDoubleLeft />
 				{:else}
@@ -153,11 +155,13 @@
 			<h1 class="text-lg lg:text-xl font-bold">{page.data.title ?? "EdenCulver.net"}</h1>
 		</header>
 
-		<div class="flex flex-col flex-1">
+		<div class="rounded-sm bg-eplightest dark:bg-epdarkest flex flex-col flex-1">
 			{@render children()}
 		</div>
 
-		<footer class="p-1 text-center lg:text-right text-[11px] lg:text-xs {textSecondary} italic">
+		<footer
+			class="rounded-sm p-1 bg-eplighest dark:bg-epdarkest text-center lg:text-right text-[11px] lg:text-xs text-epdarker dark:text-eplighter italic"
+		>
 			This website does not collect, track, or store any of your data.
 		</footer>
 	</div>

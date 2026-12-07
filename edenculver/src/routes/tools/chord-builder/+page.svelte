@@ -6,7 +6,6 @@
 		bgSelectedPrimary,
 		bgSelectedSecondary,
 		textError,
-		accent,
 	} from "$lib/colorClasses";
 
 	/*
@@ -272,7 +271,7 @@
 			</table>
 
 			<label class="flex gap-2">
-				<input class={accent} type="checkbox" bind:checked={useSeventh} />
+				<input class="accent-eprimary" type="checkbox" bind:checked={useSeventh} />
 				Seventh?
 			</label>
 

@@ -1,5 +1,3 @@
-export const accent = "accent-green-600 dark:accent-green-400";
-
 export const bgClickablePrimary = "hover:bg-green-200 dark:hover:bg-green-800 duration-100";
 export const bgClickableSecondary = "hover:bg-gray-200 dark:hover:bg-gray-800 duration-100";
 export const bgSelectedPrimary = "bg-green-400 dark:bg-green-600";

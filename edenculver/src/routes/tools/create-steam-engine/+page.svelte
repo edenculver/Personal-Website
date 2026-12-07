@@ -4,7 +4,7 @@
 	import blaze_idle from "$lib/assets/blaze_idle.png";
 	import blaze_super from "$lib/assets/blaze_super.png";
 	import { range } from "$lib/util";
-	import { accent, bgClickablePrimary, textError } from "$lib/colorClasses";
+	import { bgClickablePrimary, textError } from "$lib/colorClasses";
 
 	// size
 	let width = $state(2);
@@ -172,12 +172,12 @@
 					<p>Footprint</p>
 
 					<label class="flex gap-2">
-						<input class={accent} type="radio" value={2} bind:group={width} />
+						<input class="accent-eprimary" type="radio" value={2} bind:group={width} />
 						<p>2x2</p>
 					</label>
 
 					<label class="flex gap-2">
-						<input class={accent} type="radio" value={3} bind:group={width} />
+						<input class="accent-eprimary" type="radio" value={3} bind:group={width} />
 						<p>3x3</p>
 					</label>
 				</div>
@@ -188,7 +188,7 @@
 					<div class="flex gap-2">
 						<p>1</p>
 						<input
-							class="w-full max-w-80 {accent}"
+							class="w-full max-w-80 accent-eprimary"
 							type="range"
 							min="1"
 							max="16"
@@ -248,12 +248,12 @@
 					<p>Pumps</p>
 
 					<label class="flex gap-2">
-						<input class={accent} type="radio" value={1} bind:group={pumps} />
+						<input class="accent-eprimary" type="radio" value={1} bind:group={pumps} />
 						<p>1</p>
 					</label>
 
 					<label class="flex gap-2">
-						<input class={accent} type="radio" value={2} bind:group={pumps} />
+						<input class="accent-eprimary" type="radio" value={2} bind:group={pumps} />
 						<p>2</p>
 					</label>
 				</div>
@@ -264,7 +264,7 @@
 					<div class="flex gap-2">
 						<p>0</p>
 						<input
-							class="w-full max-w-100 {accent}"
+							class="w-full max-w-100 accent-eprimary"
 							type="range"
 							min="0"
 							max="256"

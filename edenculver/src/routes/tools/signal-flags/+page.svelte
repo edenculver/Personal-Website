@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { accent, borderClickablePrimary, borderSoft, textPrimary } from "$lib/colorClasses";
+	import { borderClickablePrimary, borderSoft, textPrimary } from "$lib/colorClasses";
 	import SignalFlag from "$lib/components/SignalFlag.svelte";
 
 	let message = $state("");
@@ -101,7 +101,7 @@
 					class="flex gap-3"
 					title="Replaces repeated flags with substitutes. Allows any four letter or number combination to be sent using only one set of flags."
 				>
-					<input class={accent} type="checkbox" bind:checked={useSubs} />
+					<input class="accent-eprimary" type="checkbox" bind:checked={useSubs} />
 					<p>Use substitutes?</p>
 				</label>
 			</div>

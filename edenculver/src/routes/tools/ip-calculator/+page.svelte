@@ -2,7 +2,6 @@
 	import { browser } from "$app/environment";
 	import IpAddress from "$lib/IpAddress";
 	import {
-		accent,
 		bgClickablePrimary,
 		bgSelectedPrimary,
 		borderError,
@@ -305,7 +304,7 @@
 			</label>
 			<label class="flex gap-3 mt-3" title={strictExplanation}>
 				Strict?
-				<input class={accent} type="checkbox" bind:checked={strict} />
+				<input class="accent-eprimary" type="checkbox" bind:checked={strict} />
 			</label>
 			<div>Summary prefix{strict ? "(es)" : ""}:</div>
 			<div class="{textPrimary} ml-3 font-mono whitespace-pre-line">{summaryPrefixes}</div>

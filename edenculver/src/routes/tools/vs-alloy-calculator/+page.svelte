@@ -1,11 +1,5 @@
 <script lang="ts">
-	import {
-		accent,
-		borderClickablePrimary,
-		borderSoft,
-		borderStrong,
-		textError,
-	} from "$lib/colorClasses";
+	import { borderClickablePrimary, borderSoft, borderStrong, textError } from "$lib/colorClasses";
 	import { clamp, range } from "$lib/util";
 	import { untrack } from "svelte";
 	import VsItemSlot from "$lib/components/VsItemSlot.svelte";
@@ -228,7 +222,7 @@
 					</p>
 				</div>
 				<input
-					class="mb-4 {accent}"
+					class="mb-4 accent-eprimary"
 					type="range"
 					min={getMinBits(ingr.minPct)}
 					max={getMaxBits(ingr.maxPct)}
@@ -260,7 +254,7 @@
 							</td>
 							<td class="p-2">
 								<input
-									class="{accent} align-middle"
+									class="align-middle accent-eprimary"
 									type="range"
 									min={getMinBits(ingr.minPct)}
 									max={getMaxBits(ingr.maxPct)}
