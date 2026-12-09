@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { afterNavigate } from "$app/navigation";
 	import "../app.css";
 	import BookOpen from "svelte-heros-v2/BookOpen.svelte";
 	import { browser } from "$app/environment";
@@ -22,15 +21,6 @@
 	let { children } = $props();
 
 	const navPaneWidth = "w-40 lg:w-64";
-
-	let bodyDiv: HTMLDivElement;
-
-	// reset scroll position when switching pages
-	afterNavigate(() => {
-		if (bodyDiv) {
-			bodyDiv.scrollTop = 0;
-		}
-	});
 
 	// load state from sessionStorage (client-side only)
 	let navPaneVisibleSaved = $state(
@@ -60,11 +50,11 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="h-dvh bg-elightergray dark:bg-edarkergray text-eblack dark:text-ewhite flex">
+<div class="h-dvh bg-elightergray dark:bg-edarkergray text-black dark:text-ewhite flex">
 	<div
 		class="{navPaneVisible
 			? navPaneWidth
-			: 'w-0'} bg-ewhite dark:bg-eblack flex flex-col transition-all duration-100 ease-in-out overflow-hidden relative z-20 shadow-sm/20"
+			: 'w-0'} bg-ewhite dark:bg-black flex flex-col transition-all duration-100 ease-in-out overflow-hidden relative z-20 shadow-sm/20"
 	>
 		<div class={navPaneWidth}>
 			<NavItem title="EdenCulver.net" href="/" bold={true}>
@@ -140,7 +130,9 @@
 	</div>
 
 	<div class="min-h-0 flex flex-col flex-1">
-		<header class="p-2 bg-eprimary flex gap-3 items-center relative z-10 shadow-sm/20">
+		<header
+			class="p-2 bg-eprimary text-black flex gap-3 items-center relative z-10 shadow-sm/20"
+		>
 			<button
 				class="rounded-sm p-2 hover:bg-eplight dark:hover:bg-epdark duration-100"
 				onclick={toggleNavPane}
@@ -155,10 +147,8 @@
 			<h1 class="text-lg lg:text-xl font-bold">{page.data.title ?? "EdenCulver.net"}</h1>
 		</header>
 
-		<div bind:this={bodyDiv} class="pt-3 flex flex-col gap-3 flex-1 overflow-y-auto">
-			<div class="mx-3 flex-1 flex flex-col gap-3">
-				{@render children()}
-			</div>
+		<div class="flex flex-col flex-1 overflow-y-auto">
+			{@render children()}
 
 			<footer
 				class="mx-3 mb-3 text-[11px] lg:text-xs text-edarkergray dark:text-elightergray flex gap-1 justify-center"

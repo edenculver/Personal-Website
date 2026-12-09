@@ -10,16 +10,11 @@
 		textError,
 		textPrimary,
 	} from "$lib/colorClasses";
+	import BodyCard from "$lib/components/BodyCard.svelte";
+	import Button from "$lib/components/Button.svelte";
 
 	const strictExplanation =
 		"Strict: Summarize without including address space that isn't included in the input addresses. This usually results in multiple supernets.\nLoose: Summarize to one supernet.";
-
-	const btns = [
-		{ text: "Next Subnet", function: nextSubnet },
-		{ text: "CIDR +", function: incrementCidr },
-		{ text: "Previous Subnet", function: previousSubnet },
-		{ text: "CIDR -", function: decrementCidr },
-	];
 
 	// load states from sessionStorage (client-side only)
 	let mode: string = $state(browser ? window.sessionStorage.getItem("mode") || "sub" : "sub");
@@ -47,31 +42,31 @@
 
 	let tableRows = $derived([
 		{
-			label: "Network Prefix",
+			label: "Network prefix",
 			cols: networkPrefixes,
 		},
 		{
-			label: "Host Address Range",
+			label: "Host address range",
 			cols: addressRanges,
 		},
 		{
-			label: "Broadcast Address",
+			label: "Broadcast address",
 			cols: broadcastAddresses,
 		},
 		{
-			label: "Total Addresses",
+			label: "Total addresses",
 			cols: totalAddresses,
 		},
 		{
-			label: "Subnet Mask",
+			label: "Subnet mask",
 			cols: subnetMasks,
 		},
 		{
-			label: "Wildcard Mask",
+			label: "Wildcard mask",
 			cols: wildcardMasks,
 		},
 		{
-			label: "Subnet Type",
+			label: "Subnet type",
 			cols: addressSpaceTypes,
 		},
 	]);
@@ -243,94 +238,99 @@
 	}
 </script>
 
-<div
+<div class="m-4 text-sm lg:text-base flex-1 flex flex-col gap-4 lg:items-start">
+	<BodyCard>
+		<div class="flex flex-col gap-6 lg:items-start">
+			<!-- <div
 	class="mx-auto lg:mx-16 my-4 lg:my-10 p-4 text-sm lg:text-base flex flex-col gap-6 lg:items-start flex-1"
->
-	<div class="mx-auto lg:mx-0 grid grid-cols-2">
-		<button
-			class="border-y border-l {borderPrimary} rounded-l-sm px-4 py-2 {bgClickablePrimary} {mode ===
-			'sub'
-				? bgSelectedPrimary
-				: ''}"
-			onclick={() => (mode = "sub")}
-		>
-			Subnet Mode
-		</button>
-		<button
-			class="border-y border-r {borderPrimary} rounded-r-sm px-4 py-2 {bgClickablePrimary} {mode ===
-			'super'
-				? bgSelectedPrimary
-				: ''}"
-			onclick={() => (mode = "super")}
-		>
-			Supernet Mode
-		</button>
-	</div>
-
-	{#if mode === "sub"}
-		<label class="flex flex-col gap-1">
-			<p>IP address with CIDR or mask:</p>
-			<input
-				class="border w-full lg:w-100 p-3 font-mono {invalidInput
-					? `${borderError} ${textError}`
-					: 'border-black dark:border-white ' + textPrimary}"
-				type="text"
-				maxlength="100"
-				bind:value={inputAddress}
-			/>
-		</label>
-
-		<div class="grid grid-cols-[auto_auto] gap-4">
-			{#each btns as btn}
+> -->
+			<div class="mx-auto lg:mx-0 grid grid-cols-2">
 				<button
-					class="border {borderPrimary} rounded-sm px-4 py-2 {bgClickablePrimary}"
-					onclick={btn.function}
+					class="border-y border-l {borderPrimary} rounded-l-sm px-4 py-2 {bgClickablePrimary} {mode ===
+					'sub'
+						? bgSelectedPrimary
+						: ''}"
+					onclick={() => (mode = "sub")}
 				>
-					{btn.text}
+					Subnet Mode
 				</button>
-			{/each}
-		</div>
-	{:else}
-		<div class="flex flex-col gap-4">
-			<label class="flex flex-col gap-1">
-				<p>IP addresses with CIDR or mask:</p>
-				<textarea
-					id="inputAddresses"
-					class="border w-full lg:w-100 p-3 font-mono {invalidInput
-						? `${borderError} ${textError}`
-						: 'border-black dark:border-white ' + textPrimary}"
-					rows="4"
-					bind:value={inputAddresses}></textarea>
-			</label>
-			<label class="flex gap-3 mt-3" title={strictExplanation}>
-				Strict?
-				<input class="accent-eprimary" type="checkbox" bind:checked={strict} />
-			</label>
-			<div>Summary prefix{strict ? "(es)" : ""}:</div>
-			<div class="{textPrimary} ml-3 font-mono whitespace-pre-line">{summaryPrefixes}</div>
-		</div>
-	{/if}
+				<button
+					class="border-y border-r {borderPrimary} rounded-r-sm px-4 py-2 {bgClickablePrimary} {mode ===
+					'super'
+						? bgSelectedPrimary
+						: ''}"
+					onclick={() => (mode = "super")}
+				>
+					Supernet Mode
+				</button>
+			</div>
 
-	<div class="overflow-x-auto">
-		<table>
-			<tbody>
-				{#if mode === "sub"}
-					<tr>
-						<td class="border {borderSoft} px-4 py-3 font-bold">IP Address</td>
-						<td class="border {borderSoft} px-4 py-3 font-mono">{address}</td>
-					</tr>
-				{/if}
-				{#each tableRows as row}
-					<tr>
-						<td class="border {borderSoft} px-4 py-3 font-bold">{row.label}</td>
-						{#each row.cols as col}
-							<td class="border {borderSoft} px-4 py-3 font-mono whitespace-pre-line">
-								{col}
-							</td>
+			{#if mode === "sub"}
+				<label class="flex flex-col gap-1">
+					<p>IP address with CIDR or mask:</p>
+					<input
+						class="border w-full lg:w-100 p-3 font-mono {invalidInput
+							? `${borderError} ${textError}`
+							: 'border-black dark:border-white ' + textPrimary}"
+						type="text"
+						maxlength="100"
+						bind:value={inputAddress}
+					/>
+				</label>
+
+				<div class="grid grid-cols-[auto_auto] gap-4">
+					<Button onclick={nextSubnet}>Next Subnet</Button>
+					<Button onclick={incrementCidr}>CIDR +</Button>
+					<Button onclick={previousSubnet}>Previous Subnet</Button>
+					<Button onclick={decrementCidr}>CIDR -</Button>
+				</div>
+			{:else}
+				<div class="flex flex-col gap-4">
+					<label class="flex flex-col gap-1">
+						<p>IP addresses with CIDR or mask:</p>
+						<textarea
+							id="inputAddresses"
+							class="border w-full lg:w-100 p-3 font-mono {invalidInput
+								? `${borderError} ${textError}`
+								: 'border-black dark:border-white ' + textPrimary}"
+							rows="4"
+							bind:value={inputAddresses}></textarea>
+					</label>
+					<label class="flex gap-3 mt-3" title={strictExplanation}>
+						Strict?
+						<input class="accent-eprimary" type="checkbox" bind:checked={strict} />
+					</label>
+					<div>Summary prefix{strict ? "(es)" : ""}:</div>
+					<div class="{textPrimary} ml-3 font-mono whitespace-pre-line">
+						{summaryPrefixes}
+					</div>
+				</div>
+			{/if}
+
+			<div class="overflow-x-auto">
+				<table>
+					<tbody>
+						{#if mode === "sub"}
+							<tr>
+								<td class="border {borderSoft} px-4 py-3 font-bold">IP address</td>
+								<td class="border {borderSoft} px-4 py-3 font-mono">{address}</td>
+							</tr>
+						{/if}
+						{#each tableRows as row}
+							<tr>
+								<td class="border {borderSoft} px-4 py-3 font-bold">{row.label}</td>
+								{#each row.cols as col}
+									<td
+										class="border {borderSoft} px-4 py-3 font-mono whitespace-pre-line"
+									>
+										{col}
+									</td>
+								{/each}
+							</tr>
 						{/each}
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</div>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</BodyCard>
 </div>
