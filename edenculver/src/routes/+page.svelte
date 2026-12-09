@@ -1,5 +1,6 @@
 <script lang="ts">
 	import BigGrid from "$lib/components/BigGrid.svelte";
+	import BodyCard from "$lib/components/BodyCard.svelte";
 	import H2 from "$lib/components/H2.svelte";
 	import LinkCard from "$lib/components/LinkCard.svelte";
 
@@ -26,13 +27,17 @@
 	}
 </script>
 
-<div class="mx-auto lg:mx-16 my-4 lg:my-10 p-4 flex flex-col gap-4 flex-1">
+<BodyCard>
 	<H2>About</H2>
+
 	<button class="text-left text-sm lg:text-base" onclick={() => randomGreeting()}>
 		{greeting}
 	</button>
-	<p>Welcome to my website! I make things that I think are neat.</p>
 
+	<p>Welcome to my website! I make things that I think are neat.</p>
+</BodyCard>
+
+<BodyCard>
 	<H2 extraClasses="mt-8">Tools</H2>
 	<BigGrid>
 		<LinkCard
@@ -72,7 +77,9 @@
 			alt="A stylized piston made of copper and brass."
 		/>
 	</BigGrid>
+</BodyCard>
 
+<BodyCard>
 	<H2 extraClasses="mt-8">Reference</H2>
 	<BigGrid>
 		<LinkCard
@@ -99,7 +106,9 @@
 			pixelated={true}
 		/>
 	</BigGrid>
+</BodyCard>
 
+<BodyCard>
 	<H2 extraClasses="mt-8">Fun</H2>
 	<BigGrid>
 		<LinkCard
@@ -111,7 +120,9 @@
 			pixelated={true}
 		/>
 	</BigGrid>
+</BodyCard>
 
+<BodyCard>
 	<H2 extraClasses="mt-8">Links</H2>
 	<BigGrid>
 		<LinkCard
@@ -133,7 +144,9 @@
 			alt="Favicon of gmail.com."
 		/>
 	</BigGrid>
+</BodyCard>
 
+<BodyCard>
 	<H2 extraClasses="mt-8">Cool stuff other people have made</H2>
 	<BigGrid>
 		<LinkCard
@@ -179,4 +192,4 @@
 			alt="Favicon of usflags.design."
 		/>
 	</BigGrid>
-</div>
+</BodyCard>

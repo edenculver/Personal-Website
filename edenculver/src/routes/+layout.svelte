@@ -60,11 +60,11 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="h-dvh p-2 bg-eplighter dark:bg-epdarker text-epdarkest dark:text-eplightest flex gap-2">
+<div class="h-dvh bg-elightergray dark:bg-edarkergray text-eblack dark:text-ewhite flex">
 	<div
-		class="rounded-sm {navPaneVisible
+		class="{navPaneVisible
 			? navPaneWidth
-			: 'w-0'} bg-eplightest dark:bg-epdarkest flex flex-col transition-all duration-100 ease-in-out overflow-hidden"
+			: 'w-0'} bg-ewhite dark:bg-eblack flex flex-col transition-all duration-100 ease-in-out overflow-hidden shadow-sm/20"
 	>
 		<div class={navPaneWidth}>
 			<NavItem title="EdenCulver.net" href="/" bold={true}>
@@ -139,8 +139,8 @@
 		</div>
 	</div>
 
-	<div bind:this={bodyDiv} class="min-h-0 flex flex-col gap-2 flex-1 overflow-y-auto">
-		<header class="rounded-sm p-2 bg-eplightest dark:bg-epdarkest flex gap-3 items-center">
+	<div class="min-h-0 flex flex-col gap-3 flex-1">
+		<header class="p-2 bg-eprimary flex gap-3 items-center shadow-sm/20">
 			<button
 				class="rounded-sm p-2 hover:bg-eplight dark:hover:bg-epdark duration-100"
 				onclick={toggleNavPane}
@@ -155,14 +155,22 @@
 			<h1 class="text-lg lg:text-xl font-bold">{page.data.title ?? "EdenCulver.net"}</h1>
 		</header>
 
-		<div class="rounded-sm bg-eplightest dark:bg-epdarkest flex flex-col flex-1">
-			{@render children()}
-		</div>
+		<div bind:this={bodyDiv} class="flex flex-col gap-3 flex-1 overflow-y-auto">
+			<div class="mx-3 flex-1 flex flex-col gap-3">
+				{@render children()}
+			</div>
 
-		<footer
-			class="rounded-sm p-1 bg-eplighest dark:bg-epdarkest text-center lg:text-right text-[11px] lg:text-xs text-epdarker dark:text-eplighter italic"
-		>
-			This website does not collect, track, or store any of your data.
-		</footer>
+			<footer
+				class="mx-3 mb-3 text-[11px] lg:text-xs text-edarkergray dark:text-elightergray flex gap-1 justify-center"
+			>
+				<p>This website does not collect, track, or store any of your data.</p>
+				<a
+					class="hover:underline"
+					href="https://github.com/edenculver/Personal-Website/blob/main/LICENSE"
+				>
+					Copyright © 2026 Eden Culver.
+				</a>
+			</footer>
+		</div>
 	</div>
 </div>

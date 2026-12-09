@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @theme {
+	--color-ewhite: #f0f6ff;
+	--color-elightergray: #c0d0d4;
+	--color-edarkergray: #1b1d2e;
+	--color-eblack: #050506;
 	--color-eplightest: hsl(133, 10%, 98%);
 	--color-eplighter: hsl(133, 12%, 90%);
 	--color-eplight: hsl(133, 67%, 73%);
