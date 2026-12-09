@@ -64,7 +64,7 @@
 	<div
 		class="{navPaneVisible
 			? navPaneWidth
-			: 'w-0'} bg-ewhite dark:bg-eblack flex flex-col transition-all duration-100 ease-in-out overflow-hidden shadow-sm/20"
+			: 'w-0'} bg-ewhite dark:bg-eblack flex flex-col transition-all duration-100 ease-in-out overflow-hidden relative z-20 shadow-sm/20"
 	>
 		<div class={navPaneWidth}>
 			<NavItem title="EdenCulver.net" href="/" bold={true}>
@@ -139,8 +139,8 @@
 		</div>
 	</div>
 
-	<div class="min-h-0 flex flex-col gap-3 flex-1">
-		<header class="p-2 bg-eprimary flex gap-3 items-center shadow-sm/20">
+	<div class="min-h-0 flex flex-col flex-1">
+		<header class="p-2 bg-eprimary flex gap-3 items-center relative z-10 shadow-sm/20">
 			<button
 				class="rounded-sm p-2 hover:bg-eplight dark:hover:bg-epdark duration-100"
 				onclick={toggleNavPane}
@@ -155,7 +155,7 @@
 			<h1 class="text-lg lg:text-xl font-bold">{page.data.title ?? "EdenCulver.net"}</h1>
 		</header>
 
-		<div bind:this={bodyDiv} class="flex flex-col gap-3 flex-1 overflow-y-auto">
+		<div bind:this={bodyDiv} class="pt-3 flex flex-col gap-3 flex-1 overflow-y-auto">
 			<div class="mx-3 flex-1 flex flex-col gap-3">
 				{@render children()}
 			</div>

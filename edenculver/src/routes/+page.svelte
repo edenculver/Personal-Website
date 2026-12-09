@@ -38,7 +38,7 @@
 </BodyCard>
 
 <BodyCard>
-	<H2 extraClasses="mt-8">Tools</H2>
+	<H2>Tools</H2>
 	<BigGrid>
 		<LinkCard
 			title="IP Calculator"
@@ -80,7 +80,7 @@
 </BodyCard>
 
 <BodyCard>
-	<H2 extraClasses="mt-8">Reference</H2>
+	<H2>Reference</H2>
 	<BigGrid>
 		<LinkCard
 			title="LEGO Star Wars Battle Packs Catalog"
@@ -109,7 +109,7 @@
 </BodyCard>
 
 <BodyCard>
-	<H2 extraClasses="mt-8">Fun</H2>
+	<H2>Fun</H2>
 	<BigGrid>
 		<LinkCard
 			title="Which Minecraft Villager Are You?"
@@ -123,7 +123,7 @@
 </BodyCard>
 
 <BodyCard>
-	<H2 extraClasses="mt-8">Links</H2>
+	<H2>Links</H2>
 	<BigGrid>
 		<LinkCard
 			title="GitHub"
@@ -147,7 +147,7 @@
 </BodyCard>
 
 <BodyCard>
-	<H2 extraClasses="mt-8">Cool stuff other people have made</H2>
+	<H2>Cool stuff other people have made</H2>
 	<BigGrid>
 		<LinkCard
 			title="Flag Color Codes"

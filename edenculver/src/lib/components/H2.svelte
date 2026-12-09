@@ -1,12 +1,7 @@
 <script lang="ts">
-	interface Props {
-		extraClasses?: string;
-		children: any;
-	}
-
-	let { extraClasses, children }: Props = $props();
+	let { children } = $props();
 </script>
 
-<h2 class="text-lg lg:text-xl font-bold {extraClasses ? ` ${extraClasses}` : ''}">
+<h2 class="text-lg lg:text-xl font-bold">
 	{@render children()}
 </h2>
