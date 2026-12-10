@@ -238,7 +238,7 @@
 	}
 </script>
 
-<div class="m-4 text-sm lg:text-base flex-1 flex flex-col gap-4 lg:items-start">
+<div class="m-4 mb-3 text-sm lg:text-base flex-1 flex flex-col gap-4 lg:items-start">
 	<BodyCard>
 		<div class="flex flex-col gap-6 lg:items-start">
 			<!-- <div

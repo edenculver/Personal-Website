@@ -26,6 +26,6 @@
 
 	{#if itemName}
 		<p class="mt-2">{quantity}</p>
-		<p>{itemName} bits</p>
+		<p>{itemName}</p>
 	{/if}
 </div>

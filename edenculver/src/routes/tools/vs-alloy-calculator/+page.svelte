@@ -170,7 +170,7 @@
 	}
 </script>
 
-<div class="m-4 text-sm lg:text-base flex-1 flex flex-col gap-4">
+<div class="m-4 mb-3 text-sm lg:text-base flex-1 flex flex-col gap-4">
 	<BodyCard>
 		<div class="flex flex-col gap-6 lg:items-start">
 			<div class="mb-4 flex gap-6 items-center">
@@ -234,7 +234,7 @@
 				{/each}
 			</div>
 
-			<H2>Crucible inputs required</H2>
+			<H2>Crucible inputs required (bits/nuggets)</H2>
 			<div
 				class="border border-elightgray dark:border-edarkgray rounded-sm p-6 flex flex-col gap-6"
 			>
