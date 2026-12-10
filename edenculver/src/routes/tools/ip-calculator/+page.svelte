@@ -241,9 +241,6 @@
 <div class="m-4 mb-3 text-sm lg:text-base flex-1 flex flex-col gap-4 lg:items-start">
 	<BodyCard>
 		<div class="flex flex-col gap-6 lg:items-start">
-			<!-- <div
-	class="mx-auto lg:mx-16 my-4 lg:my-10 p-4 text-sm lg:text-base flex flex-col gap-6 lg:items-start flex-1"
-> -->
 			<div class="mx-auto lg:mx-0 grid grid-cols-2">
 				<button
 					class="border-y border-l {borderPrimary} rounded-l-sm px-4 py-2 {bgClickablePrimary} {mode ===
