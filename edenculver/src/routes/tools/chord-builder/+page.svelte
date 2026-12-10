@@ -1,12 +1,7 @@
 <script lang="ts">
+	import BodyCard from "$lib/components/BodyCard.svelte";
 	import Card from "$lib/components/Card.svelte";
-	import {
-		borderStrong,
-		bgClickablePrimary,
-		bgSelectedPrimary,
-		bgSelectedSecondary,
-		textError,
-	} from "$lib/colorClasses";
+	import H2 from "$lib/components/H2.svelte";
 
 	/*
 	Terms used:
@@ -111,212 +106,231 @@
 	}
 </script>
 
-<div
-	class="mx-auto lg:mx-16 my-4 lg:my-10 p-4 text-sm lg:text-base flex flex-col gap-6 lg:items-start flex-1"
->
-	<div class="grid lg:grid-cols-[auto_auto] gap-8">
-		<Card>
-			<p class="text-lg lg:text-xl font-bold">Root</p>
+<div class="m-4 mb-3 text-sm lg:text-base flex-1 flex flex-col gap-4">
+	<BodyCard>
+		<div class="grid lg:grid-cols-[auto_auto] gap-8">
+			<Card>
+				<H2>Root</H2>
 
-			<table>
-				<tbody>
-					{#each accidentals as accidental}
+				<table>
+					<tbody>
+						{#each accidentals as accidental}
+							<tr>
+								{#each noteNames as noteName}
+									<td class="border border-elightgray dark:border-edarkgray">
+										<button
+											class="w-full p-3 {root === noteName + accidental
+												? 'bg-eprimary hover:bg-eprimarydark text-black'
+												: wrapPitch(getPitch(root)) ===
+													  wrapPitch(getPitch(noteName + accidental))
+													? 'bg-esecondary hover:bg-esecondarydark text-white'
+													: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+											onclick={() => (root = noteName + accidental)}
+										>
+											{noteName}{accidental}
+										</button>
+									</td>
+								{/each}
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</Card>
+
+			<Card>
+				<p class="text-lg lg:text-xl font-bold">Interval Qualities</p>
+
+				<table class="border border-elightgray dark:border-edarkgray">
+					<tbody>
 						<tr>
-							{#each noteNames as noteName}
-								<td class="border {borderStrong}">
-									<button
-										class="w-full p-3 {bgClickablePrimary} {root ===
-										noteName + accidental
-											? bgSelectedPrimary
-											: wrapPitch(getPitch(root)) ===
-												  wrapPitch(getPitch(noteName + accidental))
-												? bgSelectedSecondary
-												: ''}"
-										onclick={() => (root = noteName + accidental)}
-									>
-										{noteName}{accidental}
-									</button>
-								</td>
-							{/each}
+							<th class="border border-elightgray dark:border-edarkgray p-3">1</th>
+							<th class="border border-elightgray dark:border-edarkgray p-3">
+								third
+							</th>
+							<th class="border border-elightgray dark:border-edarkgray p-3">3</th>
+							<th class="border border-elightgray dark:border-edarkgray p-3">
+								third
+							</th>
+							<th class="border border-elightgray dark:border-edarkgray p-3">5</th>
+							{#if useSeventh}
+								<th class="border border-elightgray dark:border-edarkgray p-3">
+									third
+								</th>
+								<th class="border border-elightgray dark:border-edarkgray p-3">
+									7
+								</th>
+							{/if}
 						</tr>
-					{/each}
-				</tbody>
-			</table>
-		</Card>
-
-		<Card>
-			<p class="text-lg lg:text-xl font-bold">Interval Qualities</p>
-
-			<table class="border {borderStrong}">
-				<tbody>
-					<tr>
-						<th class="border {borderStrong} p-3">1</th>
-						<th class="border {borderStrong} p-3">third</th>
-						<th class="border {borderStrong} p-3">3</th>
-						<th class="border {borderStrong} p-3">third</th>
-						<th class="border {borderStrong} p-3">5</th>
-						{#if useSeventh}
-							<th class="border {borderStrong} p-3">third</th>
-							<th class="border {borderStrong} p-3">7</th>
-						{/if}
-					</tr>
-					<tr>
-						<td class="border {borderStrong} w-20 text-center" rowspan="2">
-							{root.replace("♮", "")}
-						</td>
-						<td class="border {borderStrong}">
-							<button
-								class="w-full p-3 {bgClickablePrimary} {third1Quality === 3
-									? bgSelectedPrimary
-									: ''}"
-								onclick={() => (third1Quality = 3)}
+						<tr>
+							<td
+								class="border border-elightgray dark:border-edarkgray w-20 text-center"
+								rowspan="2"
 							>
-								minor
-							</button>
-						</td>
-						<td
-							class="border {borderStrong} w-20 text-center {three.includes('?')
-								? textError
-								: ''}"
-							rowspan="2"
-						>
-							{three.replace("♮", "")}
-						</td>
-						<td class="border {borderStrong}">
-							<button
-								class="w-full p-3 {bgClickablePrimary} {third2Quality === 3
-									? bgSelectedPrimary
-									: ''}"
-								onclick={() => (third2Quality = 3)}
-							>
-								minor
-							</button>
-						</td>
-						<td
-							class="border {borderStrong} w-20 text-center {five.includes('?')
-								? textError
-								: ''}"
-							rowspan="2"
-						>
-							{five.replace("♮", "")}
-						</td>
-						{#if useSeventh}
-							<td class="border {borderStrong}">
+								{root.replace("♮", "")}
+							</td>
+							<td class="border border-elightgray dark:border-edarkgray">
 								<button
-									class="w-full p-3 {bgClickablePrimary} {third3Quality === 3
-										? bgSelectedPrimary
-										: ''}"
-									onclick={() => (third3Quality = 3)}
+									class="w-full p-3 {third1Quality === 3
+										? 'bg-eprimary hover:bg-eprimarydark text-black'
+										: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+									onclick={() => (third1Quality = 3)}
 								>
 									minor
 								</button>
 							</td>
 							<td
-								class="border {borderStrong} w-20 text-center {seven.includes('?')
-									? textError
+								class="border border-elightgray dark:border-edarkgray w-20 text-center {three.includes(
+									'?',
+								)
+									? 'text-error'
 									: ''}"
 								rowspan="2"
 							>
-								{seven.replace("♮", "")}
+								{three.replace("♮", "")}
 							</td>
-						{/if}
-					</tr>
-					<tr>
-						<td class="border {borderStrong}">
-							<button
-								class="w-full p-3 {bgClickablePrimary} {third1Quality === 4
-									? bgSelectedPrimary
-									: ''}"
-								onclick={() => (third1Quality = 4)}
-							>
-								major
-							</button>
-						</td>
-						<td class="border {borderStrong}">
-							<button
-								class="w-full p-3 {bgClickablePrimary} {third2Quality === 4
-									? bgSelectedPrimary
-									: ''}"
-								onclick={() => (third2Quality = 4)}
-							>
-								major
-							</button>
-						</td>
-						{#if useSeventh}
-							<td class="border {borderStrong}">
+							<td class="border border-elightgray dark:border-edarkgray">
 								<button
-									class="w-full p-3 {bgClickablePrimary} {third3Quality === 4
-										? bgSelectedPrimary
+									class="w-full p-3 {third2Quality === 3
+										? 'bg-eprimary hover:bg-eprimarydark text-black'
+										: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+									onclick={() => (third2Quality = 3)}
+								>
+									minor
+								</button>
+							</td>
+							<td
+								class="border border-elightgray dark:border-edarkgray w-20 text-center {five.includes(
+									'?',
+								)
+									? 'text-error'
+									: ''}"
+								rowspan="2"
+							>
+								{five.replace("♮", "")}
+							</td>
+							{#if useSeventh}
+								<td class="border border-elightgray dark:border-edarkgray">
+									<button
+										class="w-full p-3 {third3Quality === 3
+											? 'bg-eprimary hover:bg-eprimarydark text-black'
+											: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+										onclick={() => (third3Quality = 3)}
+									>
+										minor
+									</button>
+								</td>
+								<td
+									class="border border-elightgray dark:border-edarkgray w-20 text-center {seven.includes(
+										'?',
+									)
+										? 'text-error'
 										: ''}"
-									onclick={() => (third3Quality = 4)}
+									rowspan="2"
+								>
+									{seven.replace("♮", "")}
+								</td>
+							{/if}
+						</tr>
+						<tr>
+							<td class="border border-elightgray dark:border-edarkgray">
+								<button
+									class="w-full p-3 {third1Quality === 4
+										? 'bg-eprimary hover:bg-eprimarydark text-black'
+										: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+									onclick={() => (third1Quality = 4)}
 								>
 									major
 								</button>
 							</td>
-						{/if}
-					</tr>
-					<tr>
-						<th class="border {borderStrong} p-3" colspan="5">
-							{qualities[(fivePitch - rootPitch) as keyof typeof qualities]} fifth
-						</th>
-					</tr>
-					{#if useSeventh}
+							<td class="border border-elightgray dark:border-edarkgray">
+								<button
+									class="w-full p-3 {third2Quality === 4
+										? 'bg-eprimary hover:bg-eprimarydark text-black'
+										: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+									onclick={() => (third2Quality = 4)}
+								>
+									major
+								</button>
+							</td>
+							{#if useSeventh}
+								<td class="border border-elightgray dark:border-edarkgray">
+									<button
+										class="w-full p-3 {third3Quality === 4
+											? 'bg-eprimary hover:bg-eprimarydark text-black'
+											: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+										onclick={() => (third3Quality = 4)}
+									>
+										major
+									</button>
+								</td>
+							{/if}
+						</tr>
 						<tr>
-							<th class="p-3" colspan="7">
-								{qualities[(sevenPitch - rootPitch) as keyof typeof qualities]} seventh
+							<th
+								class="border border-elightgray dark:border-edarkgray p-3"
+								colspan="5"
+							>
+								{qualities[(fivePitch - rootPitch) as keyof typeof qualities]} fifth
 							</th>
 						</tr>
-					{/if}
-				</tbody>
-			</table>
+						{#if useSeventh}
+							<tr>
+								<th class="p-3" colspan="7">
+									{qualities[(sevenPitch - rootPitch) as keyof typeof qualities]} seventh
+								</th>
+							</tr>
+						{/if}
+					</tbody>
+				</table>
 
-			<label class="flex gap-2">
-				<input class="accent-eprimary" type="checkbox" bind:checked={useSeventh} />
-				Seventh?
-			</label>
+				<label class="flex gap-2">
+					<input class="accent-eprimary" type="checkbox" bind:checked={useSeventh} />
+					Seventh?
+				</label>
 
-			{#if three.includes("?") || five.includes("?") || (useSeventh && seven.includes("?"))}
-				<div class={textError}>
-					<p>This chord is impossible! The notes in red do not exist.</p>
-					<p>Try an enharmonic root note (highlighted).</p>
-				</div>
-			{/if}
-		</Card>
-
-		<div class="lg:col-span-2">
-			<Card>
-				<p class="text-lg lg:text-xl font-bold">
-					{chordNames[chordStack as keyof typeof chordNames].replaceAll(
-						"R",
-						root.replace("♮", ""),
-					)}
-				</p>
-
-				<svg
-					class="border border-black bg-black"
-					width={(whiteKeyW + 1) * 14 - 1}
-					height={whiteKeyH}
-				>
-					{#each whiteKeyPitches as p, i}
-						<rect
-							class={pitches.includes(p) ? "fill-green-600" : "fill-white"}
-							x={(whiteKeyW + 1) * i}
-							y={0}
-							width={whiteKeyW}
-							height={whiteKeyH}
-						></rect>
-					{/each}
-					{#each blackKeyPitches as p, i}
-						<rect
-							class={pitches.includes(p) ? "fill-green-600" : "fill-black"}
-							x={blackKeyPositions[i] * (whiteKeyW + 1) - blackKeyW / 2 - 1}
-							y={0}
-							width={blackKeyW}
-							height={blackKeyH}
-						></rect>
-					{/each}
-				</svg>
+				{#if three.includes("?") || five.includes("?") || (useSeventh && seven.includes("?"))}
+					<div class="text-error">
+						<p>This chord is impossible! The notes in red do not exist.</p>
+						<p>Try an enharmonic root note (highlighted).</p>
+					</div>
+				{/if}
 			</Card>
+
+			<div class="lg:col-span-2">
+				<Card>
+					<p class="text-lg lg:text-xl font-bold">
+						{chordNames[chordStack as keyof typeof chordNames].replaceAll(
+							"R",
+							root.replace("♮", ""),
+						)}
+					</p>
+
+					<svg
+						class="border border-black bg-black"
+						width={(whiteKeyW + 1) * 14 - 1}
+						height={whiteKeyH}
+					>
+						{#each whiteKeyPitches as p, i}
+							<rect
+								class={pitches.includes(p) ? "fill-eprimary" : "fill-white"}
+								x={(whiteKeyW + 1) * i}
+								y={0}
+								width={whiteKeyW}
+								height={whiteKeyH}
+							></rect>
+						{/each}
+						{#each blackKeyPitches as p, i}
+							<rect
+								class={pitches.includes(p) ? "fill-eprimary" : "fill-black"}
+								x={blackKeyPositions[i] * (whiteKeyW + 1) - blackKeyW / 2 - 1}
+								y={0}
+								width={blackKeyW}
+								height={blackKeyH}
+							></rect>
+						{/each}
+					</svg>
+				</Card>
+			</div>
 		</div>
-	</div>
+	</BodyCard>
 </div>

@@ -4,6 +4,7 @@
 	import VsItemSlot from "$lib/components/VsItemSlot.svelte";
 	import BodyCard from "$lib/components/BodyCard.svelte";
 	import H2 from "$lib/components/H2.svelte";
+	import Card from "$lib/components/Card.svelte";
 
 	const alloys = [
 		{
@@ -235,9 +236,7 @@
 			</div>
 
 			<H2>Crucible inputs required (bits/nuggets)</H2>
-			<div
-				class="border border-elightgray dark:border-edarkgray rounded-sm p-6 flex flex-col gap-6"
-			>
+			<Card>
 				<div class="flex flex-wrap gap-4">
 					{#each stacks as s, i}
 						<VsItemSlot
@@ -257,7 +256,7 @@
 				{#if stacks.length > 4}
 					<p class="text-error">Crucibles only have 4 slots.</p>
 				{/if}
-			</div>
+			</Card>
 		</div>
 	</BodyCard>
 </div>

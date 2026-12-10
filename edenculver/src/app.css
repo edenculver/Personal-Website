@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-	--color-ewhite: #f0f6ff;
 	--color-elightergray: #c0d0d4;
 	--color-elightgray: #95a3a7;
 	--color-edarkgray: #2f3041;
@@ -13,6 +12,8 @@
 	--color-eprimarydark: hsl(145, 80%, 25%);
 	--color-epdarker: hsl(133, 10%, 5%);
 	--color-epdarkest: hsl(133, 10%, 2%);
+	--color-esecondary: hsl(251, 66%, 35%);
+	--color-esecondarydark: hsl(251, 66%, 25%);
 	--color-error: red;
 
 	/* override Tailwind vars */

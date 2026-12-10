@@ -50,7 +50,7 @@
 </script>
 
 <div class="mb-3 text-sm lg:text-base flex flex-col flex-1">
-	<div class="bg-white dark:bg-black">
+	<div class="bg-elightergray dark:bg-edarkergray">
 		<div class="p-10 flex flex-col lg:flex-row gap-10">
 			<div class="mt-4 flex flex-col gap-5">
 				<h2 class="text-lg lg:text-xl text-center lg:text-left font-bold">

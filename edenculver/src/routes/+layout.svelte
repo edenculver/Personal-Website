@@ -50,14 +50,14 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="h-dvh bg-elightergray dark:bg-edarkergray text-black dark:text-ewhite flex">
+<div class="h-dvh bg-elightergray dark:bg-edarkergray text-black dark:text-white flex">
 	<div
 		class="{navPaneVisible
 			? navPaneWidth
-			: 'w-0'} bg-ewhite dark:bg-black flex flex-col transition-all duration-100 ease-in-out overflow-hidden relative z-20 shadow-sm/20"
+			: 'w-0'} bg-white dark:bg-black flex flex-col transition-all duration-100 ease-in-out overflow-hidden relative z-20 shadow-sm/20"
 	>
 		<div class={navPaneWidth}>
-			<NavItem title="EdenCulver.net" href="/" bold={true}>
+			<NavItem title="EdenCulver.net" shortTitle="" href="/" bold={true}>
 				<Icon classes="w-6" />
 			</NavItem>
 
