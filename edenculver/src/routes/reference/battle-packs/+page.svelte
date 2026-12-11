@@ -5,7 +5,7 @@
 	let { data }: PageProps = $props();
 </script>
 
-<div class="p-5 flex flex-col gap-5">
+<div class="m-4 mb-3 flex-1 flex flex-col gap-4">
 	{#each data.battlePacks as battlePack}
 		<BattlePack {battlePack} />
 	{/each}

@@ -81,17 +81,22 @@
 	}
 </script>
 
-<div class="rounded-lg p-6 bg-white text-black flex flex-col gap-4">
+<div class="rounded-sm p-6 bg-white text-black flex flex-col gap-4 shadow-sm/20">
 	<H2>{battlePack.set_number} {battlePack.set_name}</H2>
 
-	<div class="flex flex-col lg:flex-row gap-5 items-center lg:items-start">
+	<div class="flex flex-col lg:flex-row gap-6 items-center lg:items-start">
 		<div class="m-2 flex lg:flex-col gap-3">
 			<table class="m-2">
 				<tbody>
 					{#each tableRows as row}
-						<tr class="border border-gray-500">
+						<tr class="border border-elightgray">
 							<td class="px-4 py-1 font-bold">{row.label}</td>
-							<td class="px-4 py-1" title={row.title ? row.title : undefined}>{row.value}</td>
+							<td
+								class="px-4 py-1 text-right"
+								title={row.title ? row.title : undefined}
+							>
+								{row.value}
+							</td>
 						</tr>
 					{/each}
 				</tbody>

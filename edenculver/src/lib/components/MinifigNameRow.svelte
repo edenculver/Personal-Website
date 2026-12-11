@@ -24,7 +24,7 @@
 				{/if}
 
 				<a
-					class="text-sm text-gray-500 italic hover:underline"
+					class="text-sm text-elightgray hover:underline"
 					href="https://www.bricklink.com/v2/catalog/catalogitem.page?M={minifig.bricklink_id}"
 				>
 					{minifig.bricklink_id}
