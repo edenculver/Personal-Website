@@ -1,17 +1,11 @@
 <script lang="ts">
 	import * as d3 from "d3";
 	import Bars3 from "svelte-heros-v2/Bars3.svelte";
-	import {
-		bgClickableSecondary,
-		bgSelectedSecondary,
-		borderClickablePrimary,
-		borderSoft,
-		borderStrong,
-	} from "$lib/colorClasses";
 	import LeitmotifInfo from "$lib/components/LeitmotifInfo.svelte";
 	import { onMount } from "svelte";
 	import SongInfo from "$lib/components/SongInfo.svelte";
 	import type { PageProps } from "./$types";
+	import Button from "$lib/components/Button.svelte";
 
 	let { data }: PageProps = $props();
 
@@ -355,16 +349,16 @@
 	}
 </script>
 
-<div class="border-b-2 {borderSoft} flex flex-col flex-1">
+<div class=" mb-2 flex flex-col flex-1">
 	<div class="min-h-0 flex-1 flex">
-		<div class="w-[20vw] min-w-70 max-w-100 min-h-0 flex flex-col gap-3 flex-1">
+		<div class="w-[20vw] min-w-70 max-w-100 min-h-0 flex-1 flex flex-col gap-3">
 			{#if selectedNodeType === "l"}
 				<LeitmotifInfo
 					name={selectedNode.name}
 					subleitmotifs={selectedNode.subleitmotifs}
 					description={selectedNode.description}
 				/>
-				<div class="ml-6 mr-3 min-h-0 max-h-80 flex flex-col gap-2 flex-1 overflow-y-auto">
+				<div class="ml-6 mr-3 min-h-0 max-h-80 flex-1 flex flex-col gap-2 overflow-y-auto">
 					{#each linkedNodes() as linkedSong}
 						<button
 							class="hover:underline text-left leading-tight cursor-pointer"
@@ -381,7 +375,7 @@
 					trackNumber={selectedNode.trackNumber}
 				/>
 				<div
-					class="min-h-0 max-h-150 p-4 {bgSelectedSecondary} flex flex-col gap-5 overflow-y-auto"
+					class="min-h-0 max-h-150 bg-elightgray dark:bg-edarkgray p-4 flex flex-col gap-5 overflow-y-auto"
 				>
 					{#if linkedNodes().length}
 						{#each linkedNodes() as linkedLeitmotif}
@@ -471,7 +465,7 @@
 				<label class="flex items-center">
 					<p class="w-28">Leitmotif:</p>
 					<select
-						class="border {borderStrong} {borderClickablePrimary} rounded-sm w-full p-2"
+						class="border border-ewhite rounded-sm w-full p-2"
 						bind:value={dropdownSelectedLeitmotif}
 					>
 						<option value="x">---</option>
@@ -483,7 +477,7 @@
 				<label class="flex items-center">
 					<p class="w-28">Song:</p>
 					<select
-						class="border {borderStrong} {borderClickablePrimary} rounded-sm w-full p-2"
+						class="border border-ewhite rounded-sm w-full p-2"
 						bind:value={dropdownSelectedSong}
 					>
 						<option value="x">---</option>
@@ -495,12 +489,12 @@
 			</div>
 		</div>
 
-		<svg bind:this={svgElement} class="border-x-2 {borderSoft} bg-black flex-1"></svg>
+		<svg bind:this={svgElement} class="bg-black flex-1"></svg>
 
 		<div class="m-3 flex flex-col gap-1 items-start">
 			<div class="relative">
 				<button
-					class="rounded-sm p-2 {bgClickableSecondary}"
+					class="rounded-sm p-2 hover:bg-elightgray dark:hover:bg-edarkgray"
 					title="Simulation parameters"
 					onclick={toggleMenu}
 				>
@@ -508,14 +502,14 @@
 				</button>
 
 				<div
-					class="absolute right-0 border-2 {borderStrong} rounded-sm p-3 bg-white dark:bg-black flex flex-col gap-2 items-right {menuHidden
+					class="absolute right-0 border-2 bg-ewhite rounded-sm p-3 bg-white dark:bg-black flex flex-col gap-2 items-right {menuHidden
 						? ' hidden'
 						: ''}"
 				>
 					<label class="flex items-center gap-2 whitespace-nowrap">
 						X force strength:
 						<input
-							class="border {borderStrong} {borderClickablePrimary} rounded-sm px-2 py-1"
+							class="border border-ewhite rounded-sm px-2 py-1"
 							type="number"
 							min="0"
 							max="1"
@@ -527,7 +521,7 @@
 					<label class="flex items-center gap-2 whitespace-nowrap">
 						Y force strength:
 						<input
-							class="border {borderStrong} {borderClickablePrimary} rounded-sm px-2 py-1"
+							class="border border-ewhite rounded-sm px-2 py-1"
 							type="number"
 							min="0"
 							max="1"

@@ -2,7 +2,6 @@
 	import "../app.css";
 	import BookOpen from "svelte-heros-v2/BookOpen.svelte";
 	import { browser } from "$app/environment";
-	import CalendarDays from "svelte-heros-v2/CalendarDays.svelte";
 	import ChevronDoubleLeft from "svelte-heros-v2/ChevronDoubleLeft.svelte";
 	import ChevronDoubleRight from "svelte-heros-v2/ChevronDoubleRight.svelte";
 	import CircleStack from "svelte-heros-v2/CircleStack.svelte";
@@ -110,10 +109,6 @@
 					href="/reference/leitmotifs"
 				>
 					<Share variation="mini" />
-				</NavItem>
-
-				<NavItem title="Stardew Valley Fish" shortTitle="SV Fish" href="/reference/sv-fish">
-					<CalendarDays variation="mini" />
 				</NavItem>
 			</NavDrawer>
 

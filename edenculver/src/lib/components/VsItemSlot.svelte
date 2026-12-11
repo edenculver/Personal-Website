@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { borderError } from "$lib/colorClasses";
-
 	interface Props {
 		item: string;
 		itemName?: string | null;
@@ -14,8 +12,8 @@
 <div class="flex flex-col items-center">
 	<div
 		class="border-3 lg:border-4 {red
-			? borderError
-			: 'border-vsborder'} w-16 lg:w-20 h-16 lg:h-20 p-1 lg:p-2 bg-vsbg flex flex-col gap-6 items-center justify-center"
+			? 'border-error'
+			: 'border-[#29221c]'} w-16 lg:w-20 h-16 lg:h-20 p-1 lg:p-2 bg-[#fde0c0] flex flex-col gap-6 items-center justify-center"
 	>
 		<img
 			class="w-full [image-rendering:pixelated]"

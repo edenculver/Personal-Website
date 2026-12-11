@@ -20,19 +20,6 @@
 	--font-sans: Verdana, Tahoma, sans-serif;
 	--font-mono: "Courier New", Courier, monospace;
 
-	/* vs-alloy-calculator */
-	--color-vsbg: #fde0c0;
-	--color-vsborder: #29221c;
-
-	/* sv-fish */
-	--color-svtan: #f9ba66;
-	--color-svdarktan: #965c3a;
-	--color-svverydarktan: #5b2b2a;
-	--color-svrain: #8388fd;
-	--color-svsky: #80eaff;
-	--color-svsun: #feff00;
-	--color-svwind: #ff9200;
-
 	/* leitmotifs */
 	--color-utdrlink: white;
 	--color-utdrut: red;
