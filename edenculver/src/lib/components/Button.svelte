@@ -16,9 +16,9 @@
 	}: Props = $props();
 
 	const variantClasses = {
-		primary: "bg-eprimary hover:bg-eprimarydark text-black",
-		secondary: "bg-esecondary hover:bg-esecondarydark text-white",
-		white: "bg-white hover:bg-elightgray text-black",
+		primary: "bg-primary hover:bg-primarydark text-black",
+		secondary: "bg-secondary hover:bg-secondarydark text-white",
+		white: "bg-white hover:bg-lightgray text-black",
 	};
 </script>
 

@@ -1,38 +1,28 @@
 <script lang="ts">
 	import "../app.css";
-	import BookOpen from "svelte-heros-v2/BookOpen.svelte";
 	import { browser } from "$app/environment";
 	import ChevronDoubleLeft from "svelte-heros-v2/ChevronDoubleLeft.svelte";
 	import ChevronDoubleRight from "svelte-heros-v2/ChevronDoubleRight.svelte";
-	import CircleStack from "svelte-heros-v2/CircleStack.svelte";
-	import Cog8Tooth from "svelte-heros-v2/Cog8Tooth.svelte";
 	import favicon from "$lib/assets/icons/favicon.svg";
-	import Fire from "svelte-heros-v2/Fire.svelte";
-	import Flag from "svelte-heros-v2/Flag.svelte";
 	import Icon from "$lib/components/Icon.svelte";
-	import MusicalNote from "svelte-heros-v2/MusicalNote.svelte";
-	import NavDrawer from "$lib/components/NavDrawer.svelte";
-	import NavItem from "$lib/components/NavItem.svelte";
 	import { page } from "$app/state";
-	import Share from "svelte-heros-v2/Share.svelte";
-	import UserGroup from "svelte-heros-v2/UserGroup.svelte";
+	import Nav from "$lib/components/Nav.svelte";
+	import Button from "$lib/components/Button.svelte";
 
 	let { children } = $props();
 
-	const navPaneWidth = "w-40 lg:w-64";
-
 	// load state from sessionStorage (client-side only)
-	let navPaneVisibleSaved = $state(
-		browser ? window.sessionStorage.getItem("navPaneVisible") || "true" : "true",
+	let navExpandedSaved = $state(
+		browser ? window.sessionStorage.getItem("navExpanded") || "true" : "true",
 	);
-	let navPaneVisible = $derived(navPaneVisibleSaved === "true");
+	let navExpanded = $derived(navExpandedSaved === "true");
 
-	function toggleNavPane() {
-		navPaneVisible = !navPaneVisible;
+	function toggleNav() {
+		navExpanded = !navExpanded;
 
 		// save state to sessionStorage (client-side only)
 		if (browser) {
-			window.sessionStorage.setItem("navPaneVisible", navPaneVisible.toString());
+			window.sessionStorage.setItem("navExpanded", navExpanded.toString());
 		}
 	}
 </script>
@@ -49,104 +39,27 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="h-dvh bg-elightergray dark:bg-edarkergray text-black dark:text-white flex">
-	<div
-		class="{navPaneVisible
-			? navPaneWidth
-			: 'w-0'} bg-white dark:bg-black flex flex-col transition-all duration-100 ease-in-out overflow-hidden relative z-20 shadow-sm/20"
-	>
-		<div class={navPaneWidth}>
-			<NavItem title="EdenCulver.net" shortTitle="" href="/" bold={true}>
-				<Icon classes="w-6" />
-			</NavItem>
-
-			<NavDrawer title="Tools">
-				<NavItem title="IP Calculator" href="/tools/ip-calculator">
-					<CircleStack variation="mini" />
-				</NavItem>
-
-				<NavItem
-					title="Vintage Story Alloy Calc"
-					shortTitle="VS Alloy Calc"
-					href="/tools/vs-alloy-calculator"
-				>
-					<Fire variation="mini" />
-				</NavItem>
-
-				<NavItem
-					title="Signal Flags Translator"
-					shortTitle="Signal Flags"
-					href="/tools/signal-flags"
-				>
-					<Flag variation="mini" />
-				</NavItem>
-
-				<NavItem title="Chord Builder" href="/tools/chord-builder">
-					<MusicalNote variation="mini" />
-				</NavItem>
-
-				<NavItem
-					title="Create Steam Engine Sim"
-					shortTitle="Steam Engine"
-					href="/tools/create-steam-engine"
-				>
-					<Cog8Tooth variation="mini" />
-				</NavItem>
-			</NavDrawer>
-
-			<NavDrawer title="Reference">
-				<NavItem
-					title="LEGO Star Wars Battle Packs"
-					shortTitle="Battle Packs"
-					href="/reference/battle-packs"
-				>
-					<BookOpen variation="mini" />
-				</NavItem>
-
-				<NavItem
-					title="UT/DR Leitmotifs"
-					shortTitle="Leitmotifs"
-					href="/reference/leitmotifs"
-				>
-					<Share variation="mini" />
-				</NavItem>
-			</NavDrawer>
-
-			<NavDrawer title="Fun">
-				<NavItem
-					title="Which Villager Are You?"
-					shortTitle="Villager Quiz"
-					href="/fun/villager-quiz"
-				>
-					<UserGroup variation="mini" />
-				</NavItem>
-			</NavDrawer>
-		</div>
-	</div>
+<div class="h-dvh bg-white dark:bg-black text-black dark:text-white flex">
+	<Nav expanded={navExpanded} />
 
 	<div class="min-h-0 flex flex-col flex-1">
-		<header
-			class="p-2 bg-eprimary text-black flex gap-3 items-center relative z-10 shadow-sm/20"
-		>
-			<button
-				class="rounded-sm p-2 hover:bg-eplight dark:hover:bg-epdark duration-100"
-				onclick={toggleNavPane}
-			>
-				{#if navPaneVisible}
+		<header class="p-2 bg-primary text-black flex gap-3 items-center">
+			<Button onclick={toggleNav} size="p-2">
+				{#if navExpanded}
 					<ChevronDoubleLeft />
 				{:else}
 					<ChevronDoubleRight />
 				{/if}
-			</button>
+			</Button>
 			<Icon classes="w-10" />
 			<h1 class="text-lg lg:text-xl font-bold">{page.data.title ?? "EdenCulver.net"}</h1>
 		</header>
 
-		<div class="flex flex-col flex-1 overflow-y-auto">
+		<div class="flex-1 flex flex-col overflow-y-auto">
 			{@render children()}
 
 			<footer
-				class="mx-3 mb-3 text-[11px] lg:text-xs text-edarkergray dark:text-elightergray flex gap-1 justify-center"
+				class="mx-3 mb-3 text-[11px] lg:text-xs text-darkgray dark:text-lightgray flex gap-1 justify-center"
 			>
 				<p>This website does not collect, track, or store any of your data.</p>
 				<a

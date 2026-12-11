@@ -15,11 +15,11 @@
 </script>
 
 <a
-	class="hover:bg-elightergray dark:hover:bg-edarkergray px-3 py-2 {bold
+	class="{thisIsCurrentPage
+		? 'bg-lightgray dark:bg-darkgray'
+		: ''} hover:bg-lightgray dark:hover:bg-darkgray px-3 py-2 {bold
 		? 'font-bold'
-		: 'text-sm'} no-underline flex gap-2 items-center {thisIsCurrentPage
-		? 'bg-elightergray dark:bg-edarkergray'
-		: ''}"
+		: 'text-sm'} no-underline flex gap-2 items-center"
 	{href}
 >
 	{@render children()}

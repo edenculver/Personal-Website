@@ -18,7 +18,7 @@
 
 <div class="flex flex-col">
 	<button
-		class="px-3 py-2 hover:bg-elightergray dark:hover:bg-edarkergray text-eprimary font-bold flex cursor-pointer"
+		class="px-3 py-2 hover:bg-lightgray dark:hover:bg-darkgray text-primary font-bold flex cursor-pointer"
 		onclick={() => toggleCollapsed()}
 	>
 		<p class="text-left text-sm flex-1">{title}</p>
