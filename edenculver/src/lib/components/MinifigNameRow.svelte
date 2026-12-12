@@ -10,7 +10,7 @@
 
 <tr class="align-top">
 	{#each minifigs as minifig}
-		<td colspan={minifig.count} style="max-width: {96 * minifig.count}px;">
+		<td colspan={minifig.count} style="max-width: {120 * minifig.count}px;">
 			<div class="p-3 flex flex-col gap-1">
 				<p
 					class={minifig.is_unique ? "font-bold" : undefined}
@@ -24,7 +24,7 @@
 				{/if}
 
 				<a
-					class="text-sm text-graylight hover:underline"
+					class="text-sm text-gray hover:underline"
 					href="https://www.bricklink.com/v2/catalog/catalogitem.page?M={minifig.bricklink_id}"
 				>
 					{minifig.bricklink_id}

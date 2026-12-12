@@ -81,10 +81,10 @@
 	}
 </script>
 
-<div class="rounded-sm p-6 bg-white text-black flex flex-col gap-4 shadow-sm/20">
+<div class="border border-graylight dark:border-graydark p-6 bg-white text-black">
 	<H2>{battlePack.set_number} {battlePack.set_name}</H2>
 
-	<div class="flex flex-col lg:flex-row gap-6 items-center lg:items-start">
+	<div class="mt-4 flex flex-col lg:flex-row gap-6 items-center lg:items-start">
 		<div class="m-2 flex lg:flex-col gap-3">
 			<table class="m-2">
 				<tbody>
