@@ -1,4 +1,6 @@
 <script lang="ts">
+	import InputCheckbox from "$lib/components/InputCheckbox.svelte";
+
 	/*
 	Terms used:
 
@@ -280,8 +282,8 @@
 				</table>
 
 				<label class="ml-2 flex gap-2">
-					<input class="accent-primary" type="checkbox" bind:checked={useSeventh} />
-					Seventh?
+					<InputCheckbox bind:checked={useSeventh} />
+					<p>Seventh?</p>
 				</label>
 
 				{#if three.includes("?") || five.includes("?") || (useSeventh && seven.includes("?"))}
