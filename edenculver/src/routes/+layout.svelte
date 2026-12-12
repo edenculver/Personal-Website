@@ -39,7 +39,7 @@
 </svelte:head>
 
 <div class="h-dvh bg-white dark:bg-black text-black dark:text-white flex flex-col">
-	<header class="p-2 bg-primary text-white flex gap-2 items-center">
+	<header class="p-2 bg-primary text-white dark:text-black flex gap-2 items-center">
 		<button
 			onclick={toggleNav}
 			class="rounded-sm hover:bg-primarydark p-2 duration-100 cursor-pointer"

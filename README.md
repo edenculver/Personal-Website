@@ -73,11 +73,11 @@ npm run dev -- --open
 - All postgresql tables and columns in snake_case
 - All Tailwind classes sorted in this order:
     1.  Positioning
-    2.  Margin
-    3.  Border, border color, rounded
-    4.  Width, height
-    5.  Padding
-    6.  BG color
+    2.  Margin - m- mx- my- mt- ml- mr- mb-
+    3.  Border - border border-2- border-black rounded-
+    4.  Size - min-w- w- max-w- min-h- h- max-h-
+    5.  Background - bg
+    6.  Padding - p
     7.  Text alignment, text size, font weight
     8.  Flex, gap, items, justify
     9.  Anything else, in alphabetical order

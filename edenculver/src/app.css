@@ -10,13 +10,8 @@
 	--color-primary: hsl(150, 90%, 30%);
 	--color-primarydark: hsl(150, 90%, 20%);
 
-	--color-eplightest: hsl(133, 10%, 98%);
-	--color-eplighter: hsl(133, 12%, 90%);
-	--color-primarylight: hsl(133, 67%, 73%);
-	--color-epdarker: hsl(133, 10%, 5%);
-	--color-epdarkest: hsl(133, 10%, 2%);
-	--color-esecondary: hsl(251, 66%, 35%);
-	--color-esecondarydark: hsl(251, 66%, 25%);
+	--color-secondary: hsl(250, 55%, 35%);
+	--color-secondarydark: hsl(250, 55%, 30%);
 
 	--color-error: hsl(10, 100%, 50%);
 	--color-errordark: hsl(10, 100%, 30%);
