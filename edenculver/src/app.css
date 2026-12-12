@@ -4,8 +4,8 @@
 	--color-graylight2: hsl(260, 15%, 95%);
 	--color-graylight: hsl(260, 15%, 80%);
 	--color-gray: hsl(260, 15%, 50%);
-	--color-graydark: hsl(260, 15%, 20%);
-	--color-graydark2: hsl(260, 15%, 5%);
+	--color-graydark: hsl(260, 15%, 21%);
+	--color-graydark2: hsl(260, 15%, 8%);
 
 	--color-primary: hsl(150, 90%, 30%);
 	--color-primarydark: hsl(150, 90%, 20%);
@@ -18,7 +18,8 @@
 	--color-esecondary: hsl(251, 66%, 35%);
 	--color-esecondarydark: hsl(251, 66%, 25%);
 
-	--color-error: hsl(12, 100%, 50%);
+	--color-error: hsl(10, 100%, 50%);
+	--color-errordark: hsl(10, 100%, 30%);
 
 	/* override Tailwind vars */
 	--font-sans: Verdana, Tahoma, sans-serif;

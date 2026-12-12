@@ -1,13 +1,13 @@
 <script lang="ts">
 	import BigGrid from "$lib/components/BigGrid.svelte";
+	import emerald from "$lib/assets/emerald.png";
+	import interco from "$lib/assets/interco.png";
+	import legoStarWars from "$lib/assets/legostarwars.png";
 	import LinkCard from "$lib/components/LinkCard.svelte";
 	import router from "$lib/assets/router.svg";
-	import interco from "$lib/assets/interco.png";
-	import triad from "$lib/assets/triad.svg";
-	import steamEngine from "$lib/assets/steam_engine.png";
-	import legoStarWars from "$lib/assets/legostarwars.png";
 	import soul from "$lib/assets/soul.png";
-	import emerald from "$lib/assets/emerald.png";
+	import steamEngine from "$lib/assets/steam_engine.png";
+	import triad from "$lib/assets/triad.svg";
 
 	const allGreetings = [
 		"Hi! I'm Eden (she/her).",
@@ -32,16 +32,16 @@
 	}
 </script>
 
-<div class="m-10 flex-1">
+<div class="m-10">
 	<h2 class="text-lg lg:text-xl font-bold">About</h2>
 
-	<button class="mt-3 text-left text-sm lg:text-base" onclick={() => randomGreeting()}>
+	<button class="mt-3 text-left" onclick={() => randomGreeting()}>
 		{greeting}
 	</button>
 
 	<p class="mt-1">Welcome to my website! I make things that I think are neat.</p>
 
-	<h2 class="mt-8 mb-4 text-lg lg:text-xl font-bold">Tools</h2>
+	<h2 class="mt-10 mb-4 text-lg lg:text-xl font-bold">Tools</h2>
 
 	<BigGrid>
 		<LinkCard
@@ -82,7 +82,7 @@
 		/>
 	</BigGrid>
 
-	<h2 class="mt-8 mb-4 text-lg lg:text-xl font-bold">Reference</h2>
+	<h2 class="mt-10 mb-4 text-lg lg:text-xl font-bold">Reference</h2>
 
 	<BigGrid>
 		<LinkCard
@@ -102,7 +102,7 @@
 		/>
 	</BigGrid>
 
-	<h2 class="mt-8 mb-4 text-lg lg:text-xl font-bold">Fun</h2>
+	<h2 class="mt-10 mb-4 text-lg lg:text-xl font-bold">Fun</h2>
 
 	<BigGrid>
 		<LinkCard
@@ -115,7 +115,7 @@
 		/>
 	</BigGrid>
 
-	<h2 class="mt-8 mb-4 text-lg lg:text-xl font-bold">Links</h2>
+	<h2 class="mt-10 mb-4 text-lg lg:text-xl font-bold">Links</h2>
 
 	<BigGrid>
 		<LinkCard
@@ -138,7 +138,7 @@
 		/>
 	</BigGrid>
 
-	<h2 class="mt-8 mb-4 text-lg lg:text-xl font-bold">Cool stuff other people have made</h2>
+	<h2 class="mt-10 mb-4 text-lg lg:text-xl font-bold">Cool stuff other people have made</h2>
 
 	<BigGrid>
 		<LinkCard

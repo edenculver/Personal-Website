@@ -1,29 +1,23 @@
 <script lang="ts">
 	interface Props {
-		item: string;
-		itemName?: string | null;
-		quantity?: number;
-		red?: boolean;
+		item?: string;
+		error?: boolean;
 	}
 
-	let { item, itemName = null, quantity = 0, red = false }: Props = $props();
+	let { item, error = false }: Props = $props();
 </script>
 
-<div class="flex flex-col items-center">
-	<div
-		class="border-3 lg:border-4 {red
-			? 'border-error'
-			: 'border-[#29221c]'} w-16 lg:w-20 h-16 lg:h-20 p-1 lg:p-2 bg-[#fde0c0] flex flex-col gap-6 items-center justify-center"
-	>
+<div
+	class="border-3 lg:border-4 {error
+		? 'border-errordark'
+		: 'border-[#29221c]'} w-16 lg:w-20 h-16 lg:h-20 bg-[#fde0c0] p-1 lg:p-2"
+>
+	{#if item}
 		<img
-			class="w-full [image-rendering:pixelated]"
 			src="/images/vs-alloy-calculator/{item}.png"
 			alt="{item}."
+			class="[image-rendering:pixelated]"
+			title={item}
 		/>
-	</div>
-
-	{#if itemName}
-		<p class="mt-2">{quantity}</p>
-		<p>{itemName}</p>
 	{/if}
 </div>

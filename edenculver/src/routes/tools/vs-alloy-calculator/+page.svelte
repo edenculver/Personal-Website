@@ -2,9 +2,6 @@
 	import { clamp, range } from "$lib/util";
 	import { untrack } from "svelte";
 	import VsItemSlot from "$lib/components/VsItemSlot.svelte";
-	import BodyCard from "$lib/components/BodyCard.svelte";
-	import H2 from "$lib/components/H2.svelte";
-	import Card from "$lib/components/Card.svelte";
 
 	const alloys = [
 		{
@@ -171,92 +168,92 @@
 	}
 </script>
 
-<div class="m-4 mb-3 text-sm lg:text-base flex-1 flex flex-col gap-4">
-	<BodyCard>
-		<div class="flex flex-col gap-6 lg:items-start">
-			<div class="mb-4 flex gap-6 items-center">
-				<VsItemSlot item="{selectedAlloy.alloy} ingot" />
+<div class="m-10 grid xl:grid-cols-2 gap-10">
+	<div>
+		<div class="flex gap-6 items-center flex-wrap">
+			<VsItemSlot item="{selectedAlloy.alloy} ingot" />
 
-				<label class="flex flex-col gap-2">
-					<p class="font-bold">Target alloy</p>
-					<select
-						class="border border-graylight dark:border-graydark rounded-sm px-2 py-1"
-						bind:value={selectedAlloyName}
-					>
-						{#each alloys as a}
-							<option>{a.alloy}</option>
-						{/each}
-					</select>
-				</label>
+			<label>
+				<p class="font-bold">Target alloy</p>
 
-				<label class="flex flex-col gap-2">
-					<p class="font-bold">Amount</p>
-					<select
-						class="border border-graylight dark:border-graydark rounded-sm px-2 py-1"
-						bind:value={selectedAmount}
-					>
-						{#each range(1, 25) as i}
-							<option value={i}>{i} ingots ({i * 20} bits)</option>
-						{/each}
-					</select>
-				</label>
-			</div>
+				<select
+					bind:value={selectedAlloyName}
+					class="mt-2 border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark px-2 py-1"
+				>
+					{#each alloys as a}
+						<option>{a.alloy}</option>
+					{/each}
+				</select>
+			</label>
 
-			<H2>Ingredient ratios</H2>
-			<div
-				class="mb-4 border border-graylight dark:border-graydark rounded-sm min-w-100 p-6 flex flex-col gap-4"
-			>
-				{#each selectedAlloy.ingredients as ingr, i}
-					<div class="flex flex-col gap-2">
-						<div class="flex gap-2 items-center">
-							<img
-								class="w-6 lg:w-10 object-contain [image-rendering:pixelated]"
-								src="/images/vs-alloy-calculator/{ingr.metal} bits.png"
-								alt="{ingr.metal} bits."
-							/>
-							<p>{ingr.metal} ({ingr.minPct}-{ingr.maxPct}%)</p>
-							<p class="ml-auto text-right">
-								{ingrAmounts[i]} bits ({Math.round(
-									(ingrAmounts[i] / totalBits) * 1000,
-								) / 10}%)
-							</p>
-						</div>
-						<input
-							class="mb-4 accent-primary"
-							type="range"
-							min={getMinBits(ingr.minPct)}
-							max={getMaxBits(ingr.maxPct)}
-							bind:value={ingrAmounts[i]}
-							oninput={() => {
-								balanceIngredients(i);
-							}}
+			<label>
+				<p class="font-bold">Amount</p>
+
+				<select
+					bind:value={selectedAmount}
+					class="mt-2 border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark px-2 py-1"
+				>
+					{#each range(1, 25) as i}
+						<option value={i}>{i} ingots ({i * 20} bits, {i * 100} units)</option>
+					{/each}
+				</select>
+			</label>
+		</div>
+
+		<p class="mt-10 text-lg lg:text-xl font-bold">Ingredient ratios</p>
+
+		<div class="mt-4 border border-graylight dark:border-graydark p-6 flex flex-col gap-6">
+			{#each selectedAlloy.ingredients as ingr, i}
+				<div class="flex flex-col gap-2">
+					<div class="flex gap-2 items-center">
+						<img
+							class="w-6 lg:w-10 object-contain [image-rendering:pixelated]"
+							src="/images/vs-alloy-calculator/{ingr.metal} bits.png"
+							alt="{ingr.metal} bits."
 						/>
+						<p>{ingr.metal} ({ingr.minPct}-{ingr.maxPct}%)</p>
+						<p class="ml-auto text-right">
+							{ingrAmounts[i]} bits ({Math.round(
+								(ingrAmounts[i] / totalBits) * 1000,
+							) / 10}%)
+						</p>
+					</div>
+					<input
+						class="mb-4 accent-primary"
+						type="range"
+						min={getMinBits(ingr.minPct)}
+						max={getMaxBits(ingr.maxPct)}
+						bind:value={ingrAmounts[i]}
+						oninput={() => {
+							balanceIngredients(i);
+						}}
+					/>
+				</div>
+			{/each}
+		</div>
+	</div>
+
+	<div>
+		<p class="text-lg lg:text-xl font-bold">Crucible inputs required</p>
+
+		<div class="mt-4 border border-graylight dark:border-graydark p-6">
+			<div class="flex flex-col gap-4">
+				{#each stacks as s, i}
+					<div class="flex items-center">
+						<VsItemSlot item="{s.metal} nugget" error={i > 3} />
+						<p class="ml-4">{s.size}x {s.metal} nuggets/bits ({s.size * 5} units)</p>
 					</div>
 				{/each}
+				{#if stacks.length < 4}
+					{#each range(stacks.length, 3)}
+						<VsItemSlot item="" />
+					{/each}
+				{/if}
 			</div>
 
-			<H2>Crucible inputs required (bits/nuggets)</H2>
-			<Card>
-				<div class="flex flex-wrap gap-4">
-					{#each stacks as s, i}
-						<VsItemSlot
-							item="{s.metal} nugget"
-							itemName={s.metal}
-							quantity={s.size}
-							red={i > 3}
-						/>
-					{/each}
-					{#if stacks.length < 4}
-						{#each range(stacks.length, 3)}
-							<VsItemSlot item="" quantity={0} />
-						{/each}
-					{/if}
-				</div>
-
-				{#if stacks.length > 4}
-					<p class="text-error">Crucibles only have 4 slots.</p>
-				{/if}
-			</Card>
+			{#if stacks.length > 4}
+				<p class="mt-4 text-error">Crucibles only have 4 slots.</p>
+			{/if}
 		</div>
-	</BodyCard>
+	</div>
 </div>
