@@ -5,6 +5,8 @@
 	import BodyCard from "$lib/components/BodyCard.svelte";
 	import Button from "$lib/components/Button.svelte";
 	import Card from "$lib/components/Card.svelte";
+	import InputCheckbox from "$lib/components/InputCheckbox.svelte";
+	import InputRadio from "$lib/components/InputRadio.svelte";
 	import { range } from "$lib/util";
 
 	// size
@@ -161,189 +163,158 @@
 	}
 </script>
 
-<div class="m-4 mb-3 text-sm lg:text-base flex-1 flex flex-col gap-4">
-	<BodyCard>
-		<div class="grid xl:grid-cols-[auto_auto] gap-8">
-			<Card>
-				<p class="text-base lg:text-lg font-bold">Size</p>
+<div class="m-10 grid lg:grid-cols-[auto_auto] gap-10">
+	<div class="border border-graylight dark:border-graydark p-6">
+		<p class="text-base lg:text-lg font-bold">Size</p>
 
-				<div class="flex flex-col lg:flex-row gap-8">
-					<div class="flex flex-col">
-						<p>Footprint</p>
+		<div class="mt-6 flex flex-wrap gap-8">
+			<div class="flex flex-col">
+				<p>Footprint</p>
 
-						<label class="flex gap-2">
-							<input
-								class="accent-primary"
-								type="radio"
-								value={2}
-								bind:group={width}
-							/>
-							<p>2x2</p>
-						</label>
+				<label class="flex gap-2">
+					<InputRadio bind:group={width} value={2} />
+					<p>2x2</p>
+				</label>
 
-						<label class="flex gap-2">
-							<input
-								class="accent-primary"
-								type="radio"
-								value={3}
-								bind:group={width}
-							/>
-							<p>3x3</p>
-						</label>
-					</div>
-
-					<div class="flex flex-col gap-3">
-						<p>Height: {height} blocks</p>
-
-						<div class="flex gap-2">
-							<p>1</p>
-							<input
-								class="w-full max-w-80 accent-primary"
-								type="range"
-								min="1"
-								max="16"
-								bind:value={height}
-							/>
-							<p>16</p>
-						</div>
-					</div>
-
-					<div class="flex flex-col gap-3">
-						<p>Volume: {volume} blocks</p>
-						<Button onclick={optimizeForSize}>Optimize for this size</Button>
-					</div>
-				</div>
-			</Card>
-
-			<div class="row-span-2">
-				<Card>
-					<p class="text-base lg:text-lg font-bold">Heat</p>
-
-					<div class="flex gap-6">
-						<div class="grid gap-1 {width === 3 ? 'grid-cols-3' : 'grid-cols-2'}">
-							{#each activeBlazeIndices[width as keyof typeof activeBlazeIndices] as row}
-								{#each row as blaze}
-									<Button
-										onclick={() => addHeat(blaze)}
-										variant="white"
-										size="p-2"
-										title="Increment heat"
-									>
-										<img
-											class="w-16 [image-rendering:pixelated]"
-											src={blazeSprites[blazes[blaze]]}
-											alt="Blaze Burner."
-										/>
-									</Button>
-								{/each}
-							{/each}
-						</div>
-
-						<div class="flex flex-col gap-3">
-							<p>Blaze Burners</p>
-							<p>Total heat: {heatLvl}</p>
-						</div>
-					</div>
-				</Card>
+				<label class="flex gap-2">
+					<InputRadio bind:group={width} value={3} />
+					<p>3x3</p>
+				</label>
 			</div>
 
-			<Card>
-				<p class="text-base lg:text-lg font-bold">Water</p>
+			<div class="flex-1">
+				<p>Height: {height} blocks</p>
 
-				<div class="flex flex-col lg:flex-row gap-8">
-					<div class="flex flex-col">
-						<p>Pumps</p>
-
-						<label class="flex gap-2">
-							<input
-								class="accent-primary"
-								type="radio"
-								value={1}
-								bind:group={pumps}
-							/>
-							<p>1</p>
-						</label>
-
-						<label class="flex gap-2">
-							<input
-								class="accent-primary"
-								type="radio"
-								value={2}
-								bind:group={pumps}
-							/>
-							<p>2</p>
-						</label>
-					</div>
-
-					<div class="flex flex-col gap-3">
-						<p>Pump speed: {pumpSpeed} RPM</p>
-
-						<div class="flex gap-2">
-							<p>0</p>
-							<input
-								class="w-full max-w-100 accent-primary"
-								type="range"
-								min="0"
-								max="256"
-								bind:value={pumpSpeed}
-							/>
-							<p>256</p>
-						</div>
-					</div>
-
-					<p>Total RPM: {totalRpm}</p>
+				<div class="mt-3 flex gap-2 items-center">
+					<p>1</p>
+					<input
+						class="min-w-30 w-full accent-primary"
+						type="range"
+						min="1"
+						max="16"
+						bind:value={height}
+					/>
+					<p>16</p>
 				</div>
-			</Card>
+			</div>
 
-			<Card>
-				<div class="flex flex-col gap-6">
-					<p class="text-base lg:text-lg font-bold">Boiler Status: {boilerLvlReadable}</p>
-
-					<div class="flex flex-wrap gap-6">
-						<table class="border border-separate border-fg w-70">
-							<tbody>
-								{#each [{ name: "Size", lvl: sizeLvl }, { name: "Water", lvl: waterLvl }, { name: "Heat", lvl: heatLvl }] as row}
-									<tr title="Lvl {row.lvl}">
-										<td class="p-3">{row.name}</td>
-										{#each range(1, 18) as i}
-											<td class="w-3 {getCellColor(i, row.lvl)}"></td>
-										{/each}
-									</tr>
-								{/each}
-							</tbody>
-						</table>
-
-						<div class="flex flex-col gap-3">
-							<p>Stress capacity: {stressCapacity.toLocaleString()} su</p>
-							<p>Engines required: {enginesRequired}</p>
-							<p>Output speed: {outputSpeed} RPM</p>
-						</div>
-					</div>
-				</div>
-			</Card>
-
-			<Card>
-				<div class="flex flex-col gap-6 items-start">
-					<p class="font-bold">Optimize for Lvl</p>
-
-					<div class="grid grid-cols-6 gap-1">
-						{#each range(1, 18) as lvl}
-							<Button
-								onclick={() => optimizeForLvl(lvl)}
-								variant="white"
-								size="w-10 p-2"
-								title={suboptimalLvls.includes(lvl)
-									? "This boiler level cannot be perfectly optimized."
-									: undefined}
-							>
-								<p class={suboptimalLvls.includes(lvl) ? "text-error" : undefined}>
-									{lvl}
-								</p>
-							</Button>
-						{/each}
-					</div>
-				</div>
-			</Card>
+			<div class="flex flex-col gap-3">
+				<p>Volume: {volume} blocks</p>
+				<Button onclick={optimizeForSize}>Optimize for this size</Button>
+			</div>
 		</div>
-	</BodyCard>
+	</div>
+
+	<div class="border border-graylight dark:border-graydark p-6 row-span-2">
+		<p class="text-base lg:text-lg font-bold">Heat</p>
+
+		<div class="mt-6 flex flex-wrap gap-6">
+			<div class="grid gap-1 {width === 3 ? 'grid-cols-3' : 'grid-cols-2'}">
+				{#each activeBlazeIndices[width as keyof typeof activeBlazeIndices] as row}
+					{#each row as blaze}
+						<Button
+							onclick={() => addHeat(blaze)}
+							variant="square"
+							title="Increment heat"
+						>
+							<img
+								class="w-16 [image-rendering:pixelated]"
+								src={blazeSprites[blazes[blaze]]}
+								alt="Blaze Burner."
+							/>
+						</Button>
+					{/each}
+				{/each}
+			</div>
+
+			<div class="flex flex-col gap-3">
+				<p>Blaze Burners</p>
+				<p>Total heat: {heatLvl}</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="border border-graylight dark:border-graydark p-6">
+		<p class="text-base lg:text-lg font-bold">Water</p>
+
+		<div class="mt-6 flex flex-wrap gap-8">
+			<div>
+				<p>Pumps</p>
+
+				<label class="flex gap-2">
+					<InputRadio bind:group={pumps} value={1} />
+					<p>1</p>
+				</label>
+
+				<label class="flex gap-2">
+					<InputRadio bind:group={pumps} value={2} />
+					<p>2</p>
+				</label>
+			</div>
+
+			<div class="flex-1">
+				<p>Pump speed: {pumpSpeed} RPM</p>
+
+				<div class="mt-3 flex gap-2">
+					<p>0</p>
+					<input
+						class="min-w-30 w-full accent-primary"
+						type="range"
+						min="0"
+						max="256"
+						bind:value={pumpSpeed}
+					/>
+					<p>256</p>
+				</div>
+			</div>
+
+			<p>Total RPM: {totalRpm}</p>
+		</div>
+	</div>
+
+	<div class="border border-graylight dark:border-graydark p-6">
+		<p class="text-base lg:text-lg font-bold">Boiler Status: {boilerLvlReadable}</p>
+
+		<div class="mt-6 flex flex-wrap gap-6">
+			<table class="border border-separate border-fg w-70">
+				<tbody>
+					{#each [{ name: "Size", lvl: sizeLvl }, { name: "Water", lvl: waterLvl }, { name: "Heat", lvl: heatLvl }] as row}
+						<tr title="Lvl {row.lvl}">
+							<td class="p-3">{row.name}</td>
+							{#each range(1, 18) as i}
+								<td class="w-3 {getCellColor(i, row.lvl)}"></td>
+							{/each}
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+
+			<div class="flex flex-col gap-3">
+				<p>Stress capacity: {stressCapacity.toLocaleString()} su</p>
+				<p>Engines required: {enginesRequired}</p>
+				<p>Output speed: {outputSpeed} RPM</p>
+			</div>
+		</div>
+	</div>
+
+	<div
+		class="border border-graylight dark:border-graydark p-6 flex flex-col gap-6 lg:items-start"
+	>
+		<p class="font-bold">Optimize for Lvl</p>
+
+		<div class="grid grid-cols-6 gap-1">
+			{#each range(1, 18) as lvl}
+				<Button
+					onclick={() => optimizeForLvl(lvl)}
+					title={suboptimalLvls.includes(lvl)
+						? "This boiler level cannot be perfectly optimized."
+						: undefined}
+				>
+					<p class={suboptimalLvls.includes(lvl) ? "text-error" : undefined}>
+						{lvl}
+					</p>
+				</Button>
+			{/each}
+		</div>
+	</div>
 </div>

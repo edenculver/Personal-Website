@@ -1,27 +1,25 @@
 <script lang="ts">
 	interface Props {
 		onclick: () => void;
-		variant?: "primary" | "secondary" | "white";
-		size?: string;
+		variant?: "standard" | "square";
 		title?: string;
 		children: any;
 	}
 
-	let {
-		onclick,
-		variant = "primary",
-		size = "w-full px-4 py-2",
-		title,
-		children,
-	}: Props = $props();
+	let { onclick, variant = "standard", title, children }: Props = $props();
 
-	const variantClasses = {
-		primary: "bg-primary hover:bg-primarydark text-black",
-		secondary: "bg-secondary hover:bg-secondarydark text-white",
-		white: "bg-white hover:bg-graylight text-black",
+	const variants = {
+		standard: "px-4 py-2",
+		square: "p-2",
 	};
 </script>
 
-<button {onclick} class="rounded-sm {size} {variantClasses[variant]} text-center" {title}>
+<button
+	{onclick}
+	class="border border-graylight dark:border-graydark rounded-md w-full bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark {variants[
+		variant
+	]} text-center"
+	{title}
+>
 	{@render children()}
 </button>
