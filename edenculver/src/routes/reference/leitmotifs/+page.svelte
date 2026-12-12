@@ -375,7 +375,7 @@
 					trackNumber={selectedNode.trackNumber}
 				/>
 				<div
-					class="min-h-0 max-h-150 bg-elightgray dark:bg-edarkgray p-4 flex flex-col gap-5 overflow-y-auto"
+					class="min-h-0 max-h-150 bg-graylight dark:bg-graydark p-4 flex flex-col gap-5 overflow-y-auto"
 				>
 					{#if linkedNodes().length}
 						{#each linkedNodes() as linkedLeitmotif}
@@ -494,7 +494,7 @@
 		<div class="m-3 flex flex-col gap-1 items-start">
 			<div class="relative">
 				<button
-					class="rounded-sm p-2 hover:bg-elightgray dark:hover:bg-edarkgray"
+					class="rounded-sm p-2 hover:bg-graylight dark:hover:bg-graydark"
 					title="Simulation parameters"
 					onclick={toggleMenu}
 				>

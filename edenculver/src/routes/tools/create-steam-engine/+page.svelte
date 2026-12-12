@@ -173,7 +173,7 @@
 
 						<label class="flex gap-2">
 							<input
-								class="accent-eprimary"
+								class="accent-primary"
 								type="radio"
 								value={2}
 								bind:group={width}
@@ -183,7 +183,7 @@
 
 						<label class="flex gap-2">
 							<input
-								class="accent-eprimary"
+								class="accent-primary"
 								type="radio"
 								value={3}
 								bind:group={width}
@@ -198,7 +198,7 @@
 						<div class="flex gap-2">
 							<p>1</p>
 							<input
-								class="w-full max-w-80 accent-eprimary"
+								class="w-full max-w-80 accent-primary"
 								type="range"
 								min="1"
 								max="16"
@@ -256,7 +256,7 @@
 
 						<label class="flex gap-2">
 							<input
-								class="accent-eprimary"
+								class="accent-primary"
 								type="radio"
 								value={1}
 								bind:group={pumps}
@@ -266,7 +266,7 @@
 
 						<label class="flex gap-2">
 							<input
-								class="accent-eprimary"
+								class="accent-primary"
 								type="radio"
 								value={2}
 								bind:group={pumps}
@@ -281,7 +281,7 @@
 						<div class="flex gap-2">
 							<p>0</p>
 							<input
-								class="w-full max-w-100 accent-eprimary"
+								class="w-full max-w-100 accent-primary"
 								type="range"
 								min="0"
 								max="256"

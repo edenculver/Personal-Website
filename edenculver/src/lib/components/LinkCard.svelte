@@ -12,8 +12,8 @@
 </script>
 
 <a
-	class="border border-elightergray dark:border-edarkergray rounded-sm hover:bg-elightergray dark:hover:bg-edarkergray transition-100 p-6 flex-1 flex flex-col gap-4"
 	{href}
+	class="border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark transition-100 p-6 flex-1 flex flex-col gap-4"
 >
 	<div class="flex gap-4 items-center">
 		<img

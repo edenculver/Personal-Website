@@ -117,14 +117,14 @@
 						{#each accidentals as accidental}
 							<tr>
 								{#each noteNames as noteName}
-									<td class="border border-elightgray dark:border-edarkgray">
+									<td class="border border-graylight dark:border-graydark">
 										<button
 											class="w-full p-3 {root === noteName + accidental
-												? 'bg-eprimary hover:bg-eprimarydark text-black'
+												? 'bg-primary hover:bg-primarydark text-black'
 												: wrapPitch(getPitch(root)) ===
 													  wrapPitch(getPitch(noteName + accidental))
 													? 'bg-esecondary hover:bg-esecondarydark text-white'
-													: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+													: 'hover:bg-graylight2 dark:hover:bg-graydark2'} cursor-pointer"
 											onclick={() => (root = noteName + accidental)}
 										>
 											{noteName}{accidental}
@@ -140,46 +140,46 @@
 			<Card>
 				<p class="text-lg lg:text-xl font-bold">Interval Qualities</p>
 
-				<table class="border border-elightgray dark:border-edarkgray">
+				<table class="border border-graylight dark:border-graydark">
 					<tbody>
 						<tr>
-							<th class="border border-elightgray dark:border-edarkgray p-3">1</th>
-							<th class="border border-elightgray dark:border-edarkgray p-3">
+							<th class="border border-graylight dark:border-graydark p-3">1</th>
+							<th class="border border-graylight dark:border-graydark p-3">
 								third
 							</th>
-							<th class="border border-elightgray dark:border-edarkgray p-3">3</th>
-							<th class="border border-elightgray dark:border-edarkgray p-3">
+							<th class="border border-graylight dark:border-graydark p-3">3</th>
+							<th class="border border-graylight dark:border-graydark p-3">
 								third
 							</th>
-							<th class="border border-elightgray dark:border-edarkgray p-3">5</th>
+							<th class="border border-graylight dark:border-graydark p-3">5</th>
 							{#if useSeventh}
-								<th class="border border-elightgray dark:border-edarkgray p-3">
+								<th class="border border-graylight dark:border-graydark p-3">
 									third
 								</th>
-								<th class="border border-elightgray dark:border-edarkgray p-3">
+								<th class="border border-graylight dark:border-graydark p-3">
 									7
 								</th>
 							{/if}
 						</tr>
 						<tr>
 							<td
-								class="border border-elightgray dark:border-edarkgray w-20 text-center"
+								class="border border-graylight dark:border-graydark w-20 text-center"
 								rowspan="2"
 							>
 								{root.replace("♮", "")}
 							</td>
-							<td class="border border-elightgray dark:border-edarkgray">
+							<td class="border border-graylight dark:border-graydark">
 								<button
 									class="w-full p-3 {third1Quality === 3
-										? 'bg-eprimary hover:bg-eprimarydark text-black'
-										: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+										? 'bg-primary hover:bg-primarydark text-black'
+										: 'hover:bg-graylight2 dark:hover:bg-graydark2'} cursor-pointer"
 									onclick={() => (third1Quality = 3)}
 								>
 									minor
 								</button>
 							</td>
 							<td
-								class="border border-elightgray dark:border-edarkgray w-20 text-center {three.includes(
+								class="border border-graylight dark:border-graydark w-20 text-center {three.includes(
 									'?',
 								)
 									? 'text-error'
@@ -188,18 +188,18 @@
 							>
 								{three.replace("♮", "")}
 							</td>
-							<td class="border border-elightgray dark:border-edarkgray">
+							<td class="border border-graylight dark:border-graydark">
 								<button
 									class="w-full p-3 {third2Quality === 3
-										? 'bg-eprimary hover:bg-eprimarydark text-black'
-										: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+										? 'bg-primary hover:bg-primarydark text-black'
+										: 'hover:bg-graylight2 dark:hover:bg-graydark2'} cursor-pointer"
 									onclick={() => (third2Quality = 3)}
 								>
 									minor
 								</button>
 							</td>
 							<td
-								class="border border-elightgray dark:border-edarkgray w-20 text-center {five.includes(
+								class="border border-graylight dark:border-graydark w-20 text-center {five.includes(
 									'?',
 								)
 									? 'text-error'
@@ -209,18 +209,18 @@
 								{five.replace("♮", "")}
 							</td>
 							{#if useSeventh}
-								<td class="border border-elightgray dark:border-edarkgray">
+								<td class="border border-graylight dark:border-graydark">
 									<button
 										class="w-full p-3 {third3Quality === 3
-											? 'bg-eprimary hover:bg-eprimarydark text-black'
-											: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+											? 'bg-primary hover:bg-primarydark text-black'
+											: 'hover:bg-graylight2 dark:hover:bg-graydark2'} cursor-pointer"
 										onclick={() => (third3Quality = 3)}
 									>
 										minor
 									</button>
 								</td>
 								<td
-									class="border border-elightgray dark:border-edarkgray w-20 text-center {seven.includes(
+									class="border border-graylight dark:border-graydark w-20 text-center {seven.includes(
 										'?',
 									)
 										? 'text-error'
@@ -232,32 +232,32 @@
 							{/if}
 						</tr>
 						<tr>
-							<td class="border border-elightgray dark:border-edarkgray">
+							<td class="border border-graylight dark:border-graydark">
 								<button
 									class="w-full p-3 {third1Quality === 4
-										? 'bg-eprimary hover:bg-eprimarydark text-black'
-										: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+										? 'bg-primary hover:bg-primarydark text-black'
+										: 'hover:bg-graylight2 dark:hover:bg-graydark2'} cursor-pointer"
 									onclick={() => (third1Quality = 4)}
 								>
 									major
 								</button>
 							</td>
-							<td class="border border-elightgray dark:border-edarkgray">
+							<td class="border border-graylight dark:border-graydark">
 								<button
 									class="w-full p-3 {third2Quality === 4
-										? 'bg-eprimary hover:bg-eprimarydark text-black'
-										: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+										? 'bg-primary hover:bg-primarydark text-black'
+										: 'hover:bg-graylight2 dark:hover:bg-graydark2'} cursor-pointer"
 									onclick={() => (third2Quality = 4)}
 								>
 									major
 								</button>
 							</td>
 							{#if useSeventh}
-								<td class="border border-elightgray dark:border-edarkgray">
+								<td class="border border-graylight dark:border-graydark">
 									<button
 										class="w-full p-3 {third3Quality === 4
-											? 'bg-eprimary hover:bg-eprimarydark text-black'
-											: 'hover:bg-elightergray dark:hover:bg-edarkergray'} cursor-pointer"
+											? 'bg-primary hover:bg-primarydark text-black'
+											: 'hover:bg-graylight2 dark:hover:bg-graydark2'} cursor-pointer"
 										onclick={() => (third3Quality = 4)}
 									>
 										major
@@ -267,7 +267,7 @@
 						</tr>
 						<tr>
 							<th
-								class="border border-elightgray dark:border-edarkgray p-3"
+								class="border border-graylight dark:border-graydark p-3"
 								colspan="5"
 							>
 								{qualities[(fivePitch - rootPitch) as keyof typeof qualities]} fifth
@@ -284,7 +284,7 @@
 				</table>
 
 				<label class="flex gap-2">
-					<input class="accent-eprimary" type="checkbox" bind:checked={useSeventh} />
+					<input class="accent-primary" type="checkbox" bind:checked={useSeventh} />
 					Seventh?
 				</label>
 
@@ -312,7 +312,7 @@
 					>
 						{#each whiteKeyPitches as p, i}
 							<rect
-								class={pitches.includes(p) ? "fill-eprimary" : "fill-white"}
+								class={pitches.includes(p) ? "fill-primary" : "fill-white"}
 								x={(whiteKeyW + 1) * i}
 								y={0}
 								width={whiteKeyW}
@@ -321,7 +321,7 @@
 						{/each}
 						{#each blackKeyPitches as p, i}
 							<rect
-								class={pitches.includes(p) ? "fill-eprimary" : "fill-black"}
+								class={pitches.includes(p) ? "fill-primary" : "fill-black"}
 								x={blackKeyPositions[i] * (whiteKeyW + 1) - blackKeyW / 2 - 1}
 								y={0}
 								width={blackKeyW}

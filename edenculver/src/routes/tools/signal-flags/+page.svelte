@@ -50,13 +50,13 @@
 </script>
 
 <div class="mb-3 text-sm lg:text-base flex flex-col flex-1">
-	<div class="bg-elightergray dark:bg-edarkergray">
+	<div class="bg-graylight2 dark:bg-graydark2">
 		<div class="p-10 flex flex-col lg:flex-row gap-10">
 			<div class="mt-4 flex flex-col gap-5">
 				<h2 class="text-lg lg:text-xl text-center lg:text-left font-bold">
 					Translate a message to
 					<a
-						class="text-eprimary underline hover:no-underline"
+						class="text-primary underline hover:no-underline"
 						href="https://en.wikipedia.org/wiki/International_Code_of_Signals"
 					>
 						International Code of Signals (INTERCO)
@@ -65,7 +65,7 @@
 				</h2>
 
 				<input
-					class="border border-elightgray dark:border-edarkgray rounded-sm w-full p-2 bg-white text-black"
+					class="border border-graylight dark:border-graydark rounded-sm w-full p-2 bg-white text-black"
 					type="text"
 					size="80"
 					placeholder="Message..."
@@ -80,7 +80,7 @@
 					<label class="flex gap-2 items-center justify-right">
 						<p>Width:</p>
 						<input
-							class="border border-elightgray dark:border-edarkgray rounded-sm w-20 p-1 bg-white text-black"
+							class="border border-graylight dark:border-graydark rounded-sm w-20 p-1 bg-white text-black"
 							type="number"
 							bind:value={w}
 						/>
@@ -89,7 +89,7 @@
 					<label class="flex gap-2 items-center justify-right">
 						<p>Height:</p>
 						<input
-							class="border border-elightgray dark:border-edarkgray rounded-sm w-20 p-1 bg-white text-black"
+							class="border border-graylight dark:border-graydark rounded-sm w-20 p-1 bg-white text-black"
 							type="number"
 							bind:value={h}
 						/>
@@ -100,7 +100,7 @@
 					class="flex gap-3"
 					title="Replaces repeated flags with substitutes. Allows any four letter or number combination to be sent using only one set of flags."
 				>
-					<input class="accent-eprimary" type="checkbox" bind:checked={useSubs} />
+					<input class="accent-primary" type="checkbox" bind:checked={useSubs} />
 					<p>Use substitutes?</p>
 				</label>
 			</div>
@@ -113,7 +113,7 @@
 						<label class="flex gap-2 items-center justify-right">
 							<p>Background:</p>
 							<input
-								class="border border-elightgray dark:border-edarkgray rounded-sm w-20"
+								class="border border-graylight dark:border-graydark rounded-sm w-20"
 								type="color"
 								bind:value={background}
 							/>
@@ -122,7 +122,7 @@
 						<label class="flex gap-2 items-center justify-right">
 							<p>Black:</p>
 							<input
-								class="border border-elightgray dark:border-edarkgray rounded-sm w-20"
+								class="border border-graylight dark:border-graydark rounded-sm w-20"
 								type="color"
 								bind:value={black}
 							/>
@@ -131,7 +131,7 @@
 						<label class="flex gap-2 items-center justify-right">
 							<p>White:</p>
 							<input
-								class="border border-elightgray dark:border-edarkgray rounded-sm w-20"
+								class="border border-graylight dark:border-graydark rounded-sm w-20"
 								type="color"
 								bind:value={white}
 							/>
@@ -142,7 +142,7 @@
 						<label class="flex gap-2 items-center justify-right">
 							<p>Red:</p>
 							<input
-								class="border border-elightgray dark:border-edarkgray rounded-sm w-20"
+								class="border border-graylight dark:border-graydark rounded-sm w-20"
 								type="color"
 								bind:value={red}
 							/>
@@ -151,7 +151,7 @@
 						<label class="flex gap-2 items-center justify-right">
 							<p>Yellow:</p>
 							<input
-								class="border border-elightgray dark:border-edarkgray rounded-sm w-20"
+								class="border border-graylight dark:border-graydark rounded-sm w-20"
 								type="color"
 								bind:value={yellow}
 							/>
@@ -160,7 +160,7 @@
 						<label class="flex gap-2 items-center justify-right">
 							<p>Blue:</p>
 							<input
-								class="border border-elightgray dark:border-edarkgray rounded-sm w-20"
+								class="border border-graylight dark:border-graydark rounded-sm w-20"
 								type="color"
 								bind:value={blue}
 							/>

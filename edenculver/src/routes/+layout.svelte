@@ -5,9 +5,8 @@
 	import ChevronDoubleRight from "svelte-heros-v2/ChevronDoubleRight.svelte";
 	import favicon from "$lib/assets/icons/favicon.svg";
 	import Icon from "$lib/components/Icon.svelte";
-	import { page } from "$app/state";
 	import Nav from "$lib/components/Nav.svelte";
-	import Button from "$lib/components/Button.svelte";
+	import { page } from "$app/state";
 
 	let { children } = $props();
 
@@ -29,9 +28,9 @@
 
 <svelte:head>
 	{#if page.data.title}
-		<title>{page.data.title} | EdenCulver.net</title>
+		<title>{page.data.title} | edenculver.net</title>
 	{:else}
-		<title>EdenCulver.net</title>
+		<title>edenculver.net</title>
 	{/if}
 	{#if page.data.description}
 		<meta name="description" content={page.data.description} />
@@ -39,27 +38,38 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="h-dvh bg-white dark:bg-black text-black dark:text-white flex">
-	<Nav expanded={navExpanded} />
+<div class="h-dvh bg-white dark:bg-black text-black dark:text-white flex flex-col">
+	<header class="p-2 bg-primary text-white flex gap-2 items-center">
+		<button
+			onclick={toggleNav}
+			class="rounded-sm hover:bg-primarydark p-2 duration-100 cursor-pointer"
+		>
+			{#if navExpanded}
+				<ChevronDoubleLeft />
+			{:else}
+				<ChevronDoubleRight />
+			{/if}
+		</button>
 
-	<div class="min-h-0 flex flex-col flex-1">
-		<header class="p-2 bg-primary text-black flex gap-3 items-center">
-			<Button onclick={toggleNav} size="p-2">
-				{#if navExpanded}
-					<ChevronDoubleLeft />
-				{:else}
-					<ChevronDoubleRight />
-				{/if}
-			</Button>
+		<a href="/">
 			<Icon classes="w-10" />
-			<h1 class="text-lg lg:text-xl font-bold">{page.data.title ?? "EdenCulver.net"}</h1>
-		</header>
+		</a>
 
-		<div class="flex-1 flex flex-col overflow-y-auto">
-			{@render children()}
+		<h1 class="ml-1 text-lg lg:text-xl font-bold flex-1">{page.data.title}</h1>
+
+		<a href="/" class="mr-1 lg:text-lg">edenculver.net</a>
+	</header>
+
+	<div class="min-h-0 flex-1 flex">
+		<Nav expanded={navExpanded} />
+
+		<div class="min-h-0 flex-1 flex flex-col overflow-y-auto">
+			<div class="flex-1 flex flex-col">
+				{@render children()}
+			</div>
 
 			<footer
-				class="mx-3 mb-3 text-[11px] lg:text-xs text-darkgray dark:text-lightgray flex gap-1 justify-center"
+				class="mx-3 mb-3 text-[11px] lg:text-xs text-graydark dark:text-graylight flex gap-1 justify-center"
 			>
 				<p>This website does not collect, track, or store any of your data.</p>
 				<a

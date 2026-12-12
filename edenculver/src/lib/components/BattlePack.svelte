@@ -89,7 +89,7 @@
 			<table class="m-2">
 				<tbody>
 					{#each tableRows as row}
-						<tr class="border border-elightgray">
+						<tr class="border border-graylight">
 							<td class="px-4 py-1 font-bold">{row.label}</td>
 							<td
 								class="px-4 py-1 text-right"

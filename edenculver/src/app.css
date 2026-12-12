@@ -1,27 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-	--color-lightergray: #e7ecf0;
-	--color-lightgray: #b3bdc5;
-	--color-darkgray: #221d38;
-	--color-darkergray: #121122;
-	--color-primary: hsl(145, 78%, 44%);
-	--color-primarydark: hsl(145, 76%, 34%);
+	--color-graylight2: hsl(260, 15%, 95%);
+	--color-graylight: hsl(260, 15%, 80%);
+	--color-gray: hsl(260, 15%, 50%);
+	--color-graydark: hsl(260, 15%, 20%);
+	--color-graydark2: hsl(260, 15%, 5%);
 
-	--color-elightergray: #c0d0d4;
-	--color-elightgray: #7b8892;
-	--color-edarkgray: #2f3041;
-	--color-edarkergray: #1b1d2e;
+	--color-primary: hsl(150, 90%, 30%);
+	--color-primarydark: hsl(150, 90%, 20%);
+
 	--color-eplightest: hsl(133, 10%, 98%);
 	--color-eplighter: hsl(133, 12%, 90%);
-	--color-eprimarylight: hsl(133, 67%, 73%);
-	--color-eprimary: hsl(145, 80%, 35%);
-	--color-eprimarydark: hsl(145, 80%, 25%);
+	--color-primarylight: hsl(133, 67%, 73%);
 	--color-epdarker: hsl(133, 10%, 5%);
 	--color-epdarkest: hsl(133, 10%, 2%);
 	--color-esecondary: hsl(251, 66%, 35%);
 	--color-esecondarydark: hsl(251, 66%, 25%);
-	--color-error: red;
+
+	--color-error: hsl(12, 100%, 50%);
 
 	/* override Tailwind vars */
 	--font-sans: Verdana, Tahoma, sans-serif;

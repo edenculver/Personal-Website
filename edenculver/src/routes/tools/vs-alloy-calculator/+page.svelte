@@ -180,7 +180,7 @@
 				<label class="flex flex-col gap-2">
 					<p class="font-bold">Target alloy</p>
 					<select
-						class="border border-elightgray dark:border-edarkgray rounded-sm px-2 py-1"
+						class="border border-graylight dark:border-graydark rounded-sm px-2 py-1"
 						bind:value={selectedAlloyName}
 					>
 						{#each alloys as a}
@@ -192,7 +192,7 @@
 				<label class="flex flex-col gap-2">
 					<p class="font-bold">Amount</p>
 					<select
-						class="border border-elightgray dark:border-edarkgray rounded-sm px-2 py-1"
+						class="border border-graylight dark:border-graydark rounded-sm px-2 py-1"
 						bind:value={selectedAmount}
 					>
 						{#each range(1, 25) as i}
@@ -204,7 +204,7 @@
 
 			<H2>Ingredient ratios</H2>
 			<div
-				class="mb-4 border border-elightgray dark:border-edarkgray rounded-sm min-w-100 p-6 flex flex-col gap-4"
+				class="mb-4 border border-graylight dark:border-graydark rounded-sm min-w-100 p-6 flex flex-col gap-4"
 			>
 				{#each selectedAlloy.ingredients as ingr, i}
 					<div class="flex flex-col gap-2">
@@ -222,7 +222,7 @@
 							</p>
 						</div>
 						<input
-							class="mb-4 accent-eprimary"
+							class="mb-4 accent-primary"
 							type="range"
 							min={getMinBits(ingr.minPct)}
 							max={getMaxBits(ingr.maxPct)}

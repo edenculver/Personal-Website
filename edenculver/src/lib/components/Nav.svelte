@@ -4,7 +4,6 @@
 	import Cog8Tooth from "svelte-heros-v2/Cog8Tooth.svelte";
 	import Fire from "svelte-heros-v2/Fire.svelte";
 	import Flag from "svelte-heros-v2/Flag.svelte";
-	import Icon from "$lib/components/Icon.svelte";
 	import MusicalNote from "svelte-heros-v2/MusicalNote.svelte";
 	import NavDrawer from "$lib/components/NavDrawer.svelte";
 	import NavItem from "$lib/components/NavItem.svelte";
@@ -18,11 +17,10 @@
 	let { expanded }: Props = $props();
 </script>
 
-<nav class="w-40 lg:w-64 bg-lightergray dark:bg-darkergray flex flex-col" hidden={!expanded}>
-	<NavItem title="EdenCulver.net" shortTitle="" href="/" bold={true}>
-		<Icon classes="w-6" />
-	</NavItem>
-
+<nav
+	class="border-r border-graylight dark:border-graydark w-40 lg:w-64 bg-graylight2 dark:bg-graydark2 flex flex-col"
+	hidden={!expanded}
+>
 	<NavDrawer title="Tools">
 		<NavItem title="IP Calculator" href="/tools/ip-calculator">
 			<CircleStack variation="mini" />

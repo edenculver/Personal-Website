@@ -234,18 +234,18 @@
 		<div class="flex flex-col gap-6 lg:items-start">
 			<div class="mx-auto lg:mx-0 grid grid-cols-2">
 				<button
-					class="border-y border-l border-eprimary rounded-l-sm px-4 py-2 hover:bg-eprimary {mode ===
+					class="border-y border-l border-primary rounded-l-sm px-4 py-2 hover:bg-primary {mode ===
 					'sub'
-						? 'bg-eprimary'
+						? 'bg-primary'
 						: ''}"
 					onclick={() => (mode = "sub")}
 				>
 					Subnet Mode
 				</button>
 				<button
-					class="border-y border-r border-eprimary rounded-r-sm px-4 py-2 hover:bg-eprimary {mode ===
+					class="border-y border-r border-primary rounded-r-sm px-4 py-2 hover:bg-primary {mode ===
 					'super'
-						? 'bg-eprimary'
+						? 'bg-primary'
 						: ''}"
 					onclick={() => (mode = "super")}
 				>
@@ -259,7 +259,7 @@
 					<input
 						class="border w-full lg:w-100 p-3 font-mono {invalidInput
 							? 'border-error text-error'
-							: 'border-black dark:border-white text-eprimary'}"
+							: 'border-black dark:border-white text-primary'}"
 						type="text"
 						maxlength="100"
 						bind:value={inputAddress}
@@ -280,16 +280,16 @@
 							id="inputAddresses"
 							class="border w-full lg:w-100 p-3 font-mono {invalidInput
 								? 'border-error text-error'
-								: 'border-black dark:border-white text-eprimary'}"
+								: 'border-black dark:border-white text-primary'}"
 							rows="4"
 							bind:value={inputAddresses}></textarea>
 					</label>
 					<label class="flex gap-3 mt-3" title={strictExplanation}>
 						Strict?
-						<input class="accent-eprimary" type="checkbox" bind:checked={strict} />
+						<input class="accent-primary" type="checkbox" bind:checked={strict} />
 					</label>
 					<div>Summary prefix{strict ? "(es)" : ""}:</div>
-					<div class="ml-3 text-eprimary font-mono whitespace-pre-line">
+					<div class="ml-3 text-primary font-mono whitespace-pre-line">
 						{summaryPrefixes}
 					</div>
 				</div>
@@ -301,12 +301,12 @@
 						{#if mode === "sub"}
 							<tr>
 								<td
-									class="border border-elightgray dark:border-edarkgray px-4 py-3 font-bold"
+									class="border border-graylight dark:border-graydark px-4 py-3 font-bold"
 								>
 									IP address
 								</td>
 								<td
-									class="border border-elightgray dark:border-edarkgray px-4 py-3 font-mono"
+									class="border border-graylight dark:border-graydark px-4 py-3 font-mono"
 								>
 									{address}
 								</td>
@@ -315,13 +315,13 @@
 						{#each tableRows as row}
 							<tr>
 								<td
-									class="border border-elightgray dark:border-edarkgray px-4 py-3 font-bold"
+									class="border border-graylight dark:border-graydark px-4 py-3 font-bold"
 								>
 									{row.label}
 								</td>
 								{#each row.cols as col}
 									<td
-										class="border border-elightgray dark:border-edarkgray px-4 py-3 font-mono whitespace-pre-line"
+										class="border border-graylight dark:border-graydark px-4 py-3 font-mono whitespace-pre-line"
 									>
 										{col}
 									</td>

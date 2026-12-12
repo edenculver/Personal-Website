@@ -18,7 +18,7 @@
 	const variantClasses = {
 		primary: "bg-primary hover:bg-primarydark text-black",
 		secondary: "bg-secondary hover:bg-secondarydark text-white",
-		white: "bg-white hover:bg-lightgray text-black",
+		white: "bg-white hover:bg-graylight text-black",
 	};
 </script>
 
