@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @theme {
+	--font-sans: Verdana, Tahoma, sans-serif;
+
 	--color-graylight2: hsl(260, 15%, 95%);
 	--color-graylight: hsl(260, 15%, 80%);
 	--color-gray: hsl(260, 15%, 50%);
@@ -15,10 +17,6 @@
 
 	--color-error: hsl(10, 100%, 50%);
 	--color-errordark: hsl(10, 100%, 30%);
-
-	/* override Tailwind vars */
-	--font-sans: Verdana, Tahoma, sans-serif;
-	--font-mono: "Courier New", Courier, monospace;
 
 	/* leitmotifs */
 	--color-utdrlink: white;

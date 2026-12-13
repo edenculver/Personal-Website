@@ -63,14 +63,16 @@
 	<div class="min-h-0 flex-1 flex">
 		<Nav expanded={navExpanded} />
 
-		<div class="min-h-0 flex-1 flex flex-col overflow-y-auto">
-			<div class="text-sm lg:text-base flex-1">
+		<div
+			class="min-h-0 flex-1 flex flex-col {(page.data.scrollable ?? true)
+				? 'overflow-y-auto'
+				: undefined}"
+		>
+			<div class="min-h-0 text-sm lg:text-base flex-1">
 				{@render children()}
 			</div>
 
-			<footer
-				class="mx-3 my-2 text-[11px] lg:text-xs text-graydark dark:text-gray flex gap-1 justify-center"
-			>
+			<footer class="mx-3 my-2 text-[11px] lg:text-xs text-gray flex gap-1 justify-center">
 				<p>This website does not collect, track, or store any of your data.</p>
 				<a
 					class="hover:underline"

@@ -7,6 +7,7 @@
 	import MusicalNote from "svelte-heros-v2/MusicalNote.svelte";
 	import NavDrawer from "$lib/components/NavDrawer.svelte";
 	import NavItem from "$lib/components/NavItem.svelte";
+	import ServerStack from "svelte-heros-v2/ServerStack.svelte";
 	import Share from "svelte-heros-v2/Share.svelte";
 	import UserGroup from "svelte-heros-v2/UserGroup.svelte";
 
@@ -22,7 +23,15 @@
 	hidden={!expanded}
 >
 	<NavDrawer title="Tools">
-		<NavItem title="IP Calculator" href="/tools/ip-calculator">
+		<NavItem title="Subnet Calculator" shortTitle="Subnet Calc" href="/tools/subnet-calculator">
+			<ServerStack variation="mini" />
+		</NavItem>
+
+		<NavItem
+			title="Supernet Calculator"
+			shortTitle="Supernet Calc"
+			href="/tools/supernet-calculator"
+		>
 			<CircleStack variation="mini" />
 		</NavItem>
 
@@ -56,16 +65,16 @@
 	</NavDrawer>
 
 	<NavDrawer title="Reference">
+		<NavItem title="UT/DR Leitmotifs" shortTitle="Leitmotifs" href="/reference/leitmotifs">
+			<Share variation="mini" />
+		</NavItem>
+
 		<NavItem
 			title="LEGO Star Wars Battle Packs"
 			shortTitle="Battle Packs"
 			href="/reference/battle-packs"
 		>
 			<BookOpen variation="mini" />
-		</NavItem>
-
-		<NavItem title="UT/DR Leitmotifs" shortTitle="Leitmotifs" href="/reference/leitmotifs">
-			<Share variation="mini" />
 		</NavItem>
 	</NavDrawer>
 
