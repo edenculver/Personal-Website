@@ -2,10 +2,7 @@
 	import blaze from "$lib/assets/blaze.png";
 	import blaze_idle from "$lib/assets/blaze_idle.png";
 	import blaze_super from "$lib/assets/blaze_super.png";
-	import BodyCard from "$lib/components/BodyCard.svelte";
 	import Button from "$lib/components/Button.svelte";
-	import Card from "$lib/components/Card.svelte";
-	import InputCheckbox from "$lib/components/InputCheckbox.svelte";
 	import InputRadio from "$lib/components/InputRadio.svelte";
 	import { range } from "$lib/util";
 

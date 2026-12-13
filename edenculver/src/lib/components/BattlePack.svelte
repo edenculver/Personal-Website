@@ -1,5 +1,4 @@
 <script lang="ts">
-	import H2 from "./H2.svelte";
 	import MinifigTable from "./MinifigTable.svelte";
 	import type { Minifig } from "./MinifigTable.svelte";
 
@@ -82,7 +81,7 @@
 </script>
 
 <div class="border border-graylight dark:border-graydark p-6 bg-white text-black">
-	<H2>{battlePack.set_number} {battlePack.set_name}</H2>
+	<p class="text-lg lg:text-xl font-bold">{battlePack.set_number} {battlePack.set_name}</p>
 
 	<div class="mt-4 flex flex-col lg:flex-row gap-6 items-center lg:items-start">
 		<div class="m-2 flex lg:flex-col gap-3">

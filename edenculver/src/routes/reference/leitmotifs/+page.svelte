@@ -358,7 +358,7 @@
 				description={selectedNode.description}
 			/>
 
-			<div class="mt-3 ml-6 min-h-0 max-h-86 pr-3 flex-1 flex flex-col gap-2 overflow-y-auto">
+			<div class="mt-3 min-h-0 pl-6 pr-3 pb-3 flex-1 flex flex-col gap-2 overflow-y-auto">
 				{#each linkedNodes() as linkedSong}
 					<button
 						class="hover:underline text-left leading-tight cursor-pointer"
@@ -375,9 +375,7 @@
 				trackNumber={selectedNode.trackNumber}
 			/>
 
-			<div
-				class="mt-3 border-y border-graylight dark:border-graydark min-h-0 max-h-151 bg-graylight2 dark:bg-graydark2 p-4 flex flex-col gap-5 overflow-y-auto"
-			>
+			<div class="mt-3 min-h-0 px-4 pb-5 flex-1 flex flex-col gap-5 overflow-y-auto">
 				{#if linkedNodes().length}
 					{#each linkedNodes() as linkedLeitmotif}
 						{#if linkedLeitmotif.subleitmotifs}

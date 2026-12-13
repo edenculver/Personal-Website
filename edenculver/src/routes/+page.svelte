@@ -45,9 +45,16 @@
 
 	<BigGrid>
 		<LinkCard
-			title="IP Calculator"
-			description="A handy calculator for IPv4 subnet and supernet math. Calculate address ranges, masks, total addresses, summary addresses, and more."
-			href="/tools/ip-calculator"
+			title="Subnet Calculator"
+			description="A handy calculator for IPv4 subnet math."
+			href="/tools/subnet-calculator"
+			src={router}
+			alt="Icon of a short blue cylinder with four white arrows on the top, representing a router."
+		/>
+		<LinkCard
+			title="Supernet Calculator"
+			description="A handy calculator for IPv4 supernet math."
+			href="/tools/supernet-calculator"
 			src={router}
 			alt="Icon of a short blue cylinder with four white arrows on the top, representing a router."
 		/>
@@ -86,19 +93,19 @@
 
 	<BigGrid>
 		<LinkCard
-			title="LEGO Star Wars Battle Packs Catalog"
-			description="A complete catalog of every LEGO Star Wars Battle Pack."
-			href="/reference/battle-packs"
-			src={legoStarWars}
-			alt="LEGO Star Wars logo."
-		/>
-		<LinkCard
 			title="Undertale/Deltarune Leitmotifs Graph"
 			description="An interactive node graph of how the Undertale and Deltarune's soundtracks are connected through leitmotifs."
 			href="/reference/leitmotifs"
 			src={soul}
 			alt="Pixel art of a red heart."
 			pixelated={true}
+		/>
+		<LinkCard
+			title="LEGO Star Wars Battle Packs Catalog"
+			description="A complete catalog of every LEGO Star Wars Battle Pack."
+			href="/reference/battle-packs"
+			src={legoStarWars}
+			alt="LEGO Star Wars logo."
 		/>
 	</BigGrid>
 

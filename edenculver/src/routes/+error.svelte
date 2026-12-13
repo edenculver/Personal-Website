@@ -1,8 +1,7 @@
 <script lang="ts">
-	import H2 from "$lib/components/H2.svelte";
 	import { page } from "$app/state";
 </script>
 
-<H2 extraClasses="mx-auto lg:mx-16 my-4 lg:my-10 p-4 text-red-600 dark:text-red-400 font-mono">
+<h2 class="m-10 text-2xl text-error font-bold">
 	Error {page.status}: {page.error ? page.error.message : "Unknown error"}
-</H2>
+</h2>
