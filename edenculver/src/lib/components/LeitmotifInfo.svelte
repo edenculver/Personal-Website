@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Audio from "./Audio.svelte";
+
 	interface Props {
 		name: string;
 		subleitmotifs?: string[];
@@ -12,8 +14,11 @@
 
 <div class="flex flex-col gap-2">
 	<p class="m-4 mb-0 text-xl font-bold">{name}</p>
-	<p class="mx-4 text-sm italic">Leitmotif</p>
-	<div class="my-1 p-4 bg-elightestgray dark:bg-graydark flex flex-col gap-3">
+	<p class="mx-4 text-sm text-graydark dark:text-gray">Leitmotif</p>
+
+	<div
+		class="my-1 border-y border-graylight dark:border-graydark bg-graylight2 dark:bg-graydark2 p-4 flex flex-col gap-3"
+	>
 		<img
 			class="mx-auto [image-rendering:pixelated]"
 			src="/images/leitmotifs/{name.replace('?', '')}.png"
@@ -31,11 +36,9 @@
 							<td class="p-3 pl-0">{subleitmotif}</td>
 							<td>
 								{#key `${name} ${subleitmotif}`}
-									<audio class="w-full" controls>
-										<source
-											src="/audio/leitmotifs/{name}/{name} {subleitmotif}.mp3"
-										/>
-									</audio>
+									<Audio
+										src="/audio/leitmotifs/{name}/{name} {subleitmotif}.mp3"
+									/>
 								{/key}
 							</td>
 						</tr>
@@ -44,14 +47,13 @@
 			</table>
 		{:else}
 			{#key name}
-				<audio class="w-full" controls>
-					<source src="/audio/leitmotifs/{name}/{name}.mp3" />
-				</audio>
+				<Audio src="/audio/leitmotifs/{name}/{name}.mp3" />
 			{/key}
 		{/if}
 		{#if description}
 			<p>{description}</p>
 		{/if}
 	</div>
+
 	<p class="mx-4">Appearances:</p>
 </div>
