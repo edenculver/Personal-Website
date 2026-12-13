@@ -100,36 +100,32 @@
 
 <audio bind:this={audioPlayer} src={click_stereo}></audio>
 
-<div class="m-4 mb-3 text-sm lg:text-base flex-1 flex flex-col gap-4">
+<div class="h-full rounded-sm bg-[url('/images/villager-quiz/darkdirt.png')] flex flex-col">
 	<div
-		class="rounded-sm bg-[url('/images/villager-quiz/darkdirt.png')] text-sm lg:text-base flex flex-col flex-1 shadow-sm/20"
+		class="mx-auto w-full max-w-5xl p-8 bg-white text-center text-black flex flex-col gap-4 items-center flex-1"
 	>
-		<div
-			class="mx-auto w-full max-w-5xl p-8 bg-white text-center text-black flex flex-col gap-4 items-center flex-1"
-		>
-			{#if qIndex === -1}
-				<McButton onclick={start}>Start</McButton>
-			{:else if qIndex === 12}
-				<p class="text-base lg:text-lg">You are:</p>
-				<p class="text-xl lg:text-2xl font-bold">{biome} {profession}</p>
-				<img class="h-100" {src} alt="Minecraft Villager." />
-				<McButton onclick={share}>Share (copy to clipboard)</McButton>
-				<McButton onclick={restart}>Take the quiz again!</McButton>
-			{:else}
-				<p class="mb-4 text-base lg:text-lg">{qIndex + 1}. {bank[qIndex].text}</p>
-				<McButton onclick={() => answer(bank[qIndex].a.score)}>
-					{bank[qIndex].a.text}
-				</McButton>
-				<McButton onclick={() => answer(bank[qIndex].b.score)}>
-					{bank[qIndex].b.text}
-				</McButton>
-				<McButton onclick={() => answer(bank[qIndex].c.score)}>
-					{bank[qIndex].c.text}
-				</McButton>
-				<McButton onclick={() => answer(bank[qIndex].d.score)}>
-					{bank[qIndex].d.text}
-				</McButton>
-			{/if}
-		</div>
+		{#if qIndex === -1}
+			<McButton onclick={start}>Start</McButton>
+		{:else if qIndex === 12}
+			<p class="text-base lg:text-lg">You are:</p>
+			<p class="text-xl lg:text-2xl font-bold">{biome} {profession}</p>
+			<img class="h-100" {src} alt="Minecraft Villager." />
+			<McButton onclick={share}>Share (copy to clipboard)</McButton>
+			<McButton onclick={restart}>Take the quiz again!</McButton>
+		{:else}
+			<p class="mb-4 text-base lg:text-lg">{qIndex + 1}. {bank[qIndex].text}</p>
+			<McButton onclick={() => answer(bank[qIndex].a.score)}>
+				{bank[qIndex].a.text}
+			</McButton>
+			<McButton onclick={() => answer(bank[qIndex].b.score)}>
+				{bank[qIndex].b.text}
+			</McButton>
+			<McButton onclick={() => answer(bank[qIndex].c.score)}>
+				{bank[qIndex].c.text}
+			</McButton>
+			<McButton onclick={() => answer(bank[qIndex].d.score)}>
+				{bank[qIndex].d.text}
+			</McButton>
+		{/if}
 	</div>
 </div>

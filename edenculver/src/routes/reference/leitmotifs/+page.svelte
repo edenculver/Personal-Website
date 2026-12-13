@@ -61,8 +61,8 @@
 	let simulation: d3.Simulation<any, any>;
 
 	// simulation magic numbers
-	let xStrength = $state(0.094);
-	let yStrength = $state(0.162);
+	let xStrength = $state(0.127);
+	let yStrength = $state(0.187);
 	const songRadius = 5;
 	const alphaDecay = 0.02;
 	const reheatAlpha = 0.5;
