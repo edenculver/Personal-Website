@@ -69,7 +69,7 @@ export const load: PageServerLoad = async () => {
 		songs: songs,
 		links: links,
 	};
-}
+};
 
 async function query(query: string) {
 	try {

@@ -16,6 +16,6 @@
 	};
 </script>
 
-<button {onclick} class="{variants[variant]} rounded-md w-full text-center" {title}>
+<button {onclick} class="{variants[variant]} rounded-md w-full text-center duration-100" {title}>
 	{@render children()}
 </button>

@@ -13,7 +13,7 @@
 
 <a
 	{href}
-	class="border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark transition-100 p-6 flex-1 flex flex-col gap-4"
+	class="border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark transition-100 p-6 flex-1 flex flex-col gap-4 duration-100"
 >
 	<div class="flex gap-4 items-center">
 		<img

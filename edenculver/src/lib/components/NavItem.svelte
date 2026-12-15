@@ -19,7 +19,7 @@
 		? 'bg-graylight dark:bg-graydark'
 		: ''} hover:bg-graylight dark:hover:bg-graydark px-3 py-2 {bold
 		? 'font-bold'
-		: 'text-sm'} no-underline flex gap-2 items-center"
+		: 'text-sm'} no-underline flex gap-2 items-center duration-100"
 	{href}
 >
 	{@render children()}
