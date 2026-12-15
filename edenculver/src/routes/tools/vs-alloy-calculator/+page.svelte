@@ -178,7 +178,7 @@
 
 				<select
 					bind:value={selectedAlloyName}
-					class="mt-2 border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark px-2 py-1"
+					class="mt-2 border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark px-2 py-1 duration-100"
 				>
 					{#each alloys as a}
 						<option>{a.alloy}</option>
@@ -191,7 +191,7 @@
 
 				<select
 					bind:value={selectedAmount}
-					class="mt-2 border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark px-2 py-1"
+					class="mt-2 border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark px-2 py-1 duration-100"
 				>
 					{#each range(1, 25) as i}
 						<option value={i}>{i} ingots ({i * 20} bits, {i * 100} units)</option>

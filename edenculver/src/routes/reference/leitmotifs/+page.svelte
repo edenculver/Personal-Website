@@ -458,7 +458,7 @@
 			<label class="flex items-center">
 				<p class="w-28">Leitmotif:</p>
 				<select
-					class="border border-graylight dark:border-graydark bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark rounded-md w-full p-2"
+					class="border border-graylight dark:border-graydark bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark rounded-md w-full p-2 duration-100"
 					bind:value={dropdownSelectedLeitmotif}
 				>
 					<option value="x">---</option>
@@ -470,7 +470,7 @@
 			<label class="flex items-center">
 				<p class="w-28">Song:</p>
 				<select
-					class="border border-graylight dark:border-graydark bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark rounded-md w-full p-2"
+					class="border border-graylight dark:border-graydark bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark rounded-md w-full p-2 duration-100"
 					bind:value={dropdownSelectedSong}
 				>
 					<option value="x">---</option>
@@ -490,7 +490,7 @@
 	<div class="bg-graylight2 dark:bg-graydark2 p-3">
 		<div class="relative">
 			<button
-				class="rounded-md hover:bg-graylight dark:hover:bg-graydark p-2 cursor-pointer"
+				class="rounded-md hover:bg-graylight dark:hover:bg-graydark p-2 duration-100 cursor-pointer"
 				title="Simulation parameters"
 				onclick={toggleMenu}
 			>
@@ -498,9 +498,8 @@
 			</button>
 
 			<div
-				class="absolute right-0 border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 p-3 flex flex-col gap-2 items-right {menuHidden
-					? ' hidden'
-					: ''}"
+				class="absolute right-0 border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 p-3 flex flex-col gap-2 items-right"
+				hidden={menuHidden}
 			>
 				<label class="flex items-center gap-2 whitespace-nowrap">
 					<p>X force strength:</p>
@@ -510,7 +509,7 @@
 						max="1"
 						step="0.001"
 						bind:value={xStrength}
-						class="border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight hover:dark:bg-graydark px-2 py-1"
+						class="border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight hover:dark:bg-graydark px-2 py-1 duration-100"
 					/>
 				</label>
 
@@ -522,7 +521,7 @@
 						max="1"
 						step="0.001"
 						bind:value={yStrength}
-						class="border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight hover:dark:bg-graydark px-2 py-1"
+						class="border border-graylight dark:border-graydark rounded-md bg-graylight2 dark:bg-graydark2 hover:bg-graylight hover:dark:bg-graydark px-2 py-1 duration-100"
 					/>
 				</label>
 			</div>

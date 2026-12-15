@@ -3,4 +3,4 @@ export const load = () => {
 		title: "Chord Builder",
 		description: "Construct triads and 7th chords from a root note and stacked intervals.",
 	};
-}
+};

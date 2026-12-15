@@ -37,7 +37,7 @@ export const load: PageServerLoad = async () => {
 	const battlePacks = await query(battlePacksQuery);
 
 	return { battlePacks: battlePacks };
-}
+};
 
 async function query(query: string) {
 	try {

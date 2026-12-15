@@ -175,7 +175,7 @@
 			<p>IP addresses with CIDR or mask:</p>
 			<textarea
 				id="inputAddresses"
-				class="mt-2 border rounded-md w-full lg:w-100 bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark p-3 font-mono {invalidInput
+				class="mt-2 border rounded-md w-full lg:w-100 bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark p-3 font-mono duration-100 {invalidInput
 					? 'border-error text-error'
 					: 'border-graylight dark:border-graydark'}"
 				rows="4"
