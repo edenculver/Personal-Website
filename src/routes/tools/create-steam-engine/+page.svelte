@@ -197,7 +197,7 @@
 
 			<div class="flex flex-col gap-3">
 				<p>Volume: {volume} blocks</p>
-				<Button onclick={optimizeForSize}>Optimize for this size</Button>
+				<Button onclick={optimizeForSize} variant="primary">Optimize for this size</Button>
 			</div>
 		</div>
 	</div>
@@ -212,7 +212,7 @@
 						<Button
 							onclick={() => addHeat(blaze)}
 							variant="square"
-							title="Increment heat"
+							title="Increment heat (currently {blazes[blaze]})"
 						>
 							<img
 								class="w-16 [image-rendering:pixelated]"

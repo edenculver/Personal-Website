@@ -281,7 +281,7 @@
 					</tbody>
 				</table>
 
-				<label class="ml-2 flex gap-2">
+				<label class="ml-2 w-fit flex gap-2">
 					<InputCheckbox bind:checked={useSeventh} />
 					<p>Seventh?</p>
 				</label>

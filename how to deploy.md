@@ -15,19 +15,23 @@ ln -s /var/www/Personal-Website/ ~/Personal-Website
 ## Web Server Setup
 
 Generate a CSR
+
 ```bash
 openssl req -newkey rsa:2048 -keyout ~/culverpi.key -out ~/culverpi.csr
 ```
+
 - Fill out the information prompts as desired
 - Set the common name to `edenculver.net`
 
 Submit the CSR
+
 1. [SSL Certificates](https://ap.www.namecheap.com/ProductList/SslCertificates)
 2. Activate > Next > Manually > Next
 3. Paste in the CSR
 4. Next > Next > Next > Submit
 
 Follow the [instructions](https://www.namecheap.com/support/knowledgebase/article.aspx/9637/68/how-can-i-complete-domain-control-validation-dcv-for-my-ssl-certificate/) for DNS validation
+
 1. [SSL Certificates](https://ap.www.namecheap.com/ProductList/SslCertificates)
 2. Details
 3. Click the link that says "from this page (Edit methods)"
@@ -43,11 +47,13 @@ Install SSL files
 You will get an email with the cert file. Download it and copy the it onto the server: `/var/www/Personal-Website/ssl/edenculver_net.crt`
 
 The key file needs to not have a password. Remove the password from the key you generated earlier with:
+
 ```bash
 openssl rsa -in ~/culverpi.key -out /var/www/Personal-Website/ssl/culverpi.key
 ```
 
 Change `/etc/nginx/sites-available/default` to this:
+
 ```conf
 upstream sveltekit {
 	server 127.0.0.1:3000;
@@ -78,17 +84,20 @@ server {
 }
 
 ```
+
 - Make sure to change the SSL paths if needed
 
 Restart nginx
+
 ```bash
 sudo nginx -t
 sudo systemctl restart nginx
 ```
 
-Set up port forwarding on your router  
+Set up port forwarding on your router
 
 Point Namecheap DNS to your router
+
 1. [Advanced DNS](https://ap.www.namecheap.com/Domains/DomainControlPanel/edenculver.net/advancedns)
 2. Change the value of the A Record to your router's public IP
 3. Save Changes (checkmark)
@@ -114,9 +123,11 @@ alter default privileges in schema public grant select on tables to readonly;
 ```
 
 Allow remote connections (for testing purposes)
+
 1. Open `/etc/postgresql/13/main/postgresql.conf` and change the line `#listen_addresses = 'localhost'` to `listen_addresses = '*'`
 2. Open `/etc/postgresql/13/main/pg_hba.conf` and add `host all readonly 192.168.1.10/32 md5` to the bottom
 3. Restart postgresql
+
 ```bash
 sudo systemctl restart postgresql
 ```
@@ -126,7 +137,9 @@ Build the database using `databases/edenculverdb.sql`
 ## Web Server Setup
 
 Configure environment variables
-- Create `/var/www/Personal-Website/edenculver/.env` like the following:
+
+- Create `/var/www/Personal-Website/.env` like the following:
+
 ```bash
 HOST=127.0.0.1
 DB_USERNAME=readonly
@@ -142,11 +155,11 @@ nvm install node
 # update npm
 npm update -g npm
 # install packages
-cd /var/www/Personal-Website/edenculver/
+cd /var/www/Personal-Website/
 npm install
 # build production version
 npm run build
 # start server with pm2
-sudo HOST=127.0.0.1 pm2 start /var/www/Personal-Website/edenculver/build/index.js --name="edenculver" --watch
+sudo HOST=127.0.0.1 pm2 start /var/www/Personal-Website/build/index.js --name="edenculver" --watch
 sudo pm2 save
 ```

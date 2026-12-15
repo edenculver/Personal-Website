@@ -9,6 +9,19 @@
 
 	let { data }: PageProps = $props();
 
+	// simulation magic numbers
+	let xStrength = $state(0.127);
+	let yStrength = $state(0.187);
+	const songRadius = 5;
+	const alphaDecay = 0.02;
+	const reheatAlpha = 0.5;
+	const collideIterations = 1;
+	const manyBodyStrength = -100;
+	const linkDistance = 40;
+	const linkStrength = 1;
+	const linkIterations = 2;
+	const holdTime = 2000; // how long to wait after load before alpha decay starts
+
 	const legend = ["UT", "Ch 1", "Ch 2", "Ch 3", "Ch 4", "Ch 5"];
 	const gameColorsBG = [
 		"bg-utdrut",
@@ -59,17 +72,6 @@
 	let menuHidden = $state(true);
 
 	let simulation: d3.Simulation<any, any>;
-
-	// simulation magic numbers
-	let xStrength = $state(0.127);
-	let yStrength = $state(0.187);
-	const songRadius = 5;
-	const alphaDecay = 0.02;
-	const reheatAlpha = 0.5;
-	const collideIterations = 1;
-	const manyBodyStrength = -100;
-	const linkDistance = 40;
-	const holdTime = 1000; // how long to wait after load before alpha decay starts
 
 	// empty dynamic forces
 	const forceX = d3.forceX();
@@ -154,7 +156,9 @@
 				d3
 					.forceLink(links)
 					.id((d) => (d as any).id)
-					.distance(linkDistance),
+					.distance(linkDistance)
+					.strength(linkStrength)
+					.iterations(linkIterations),
 			)
 			.force("charge", d3.forceManyBody().strength(manyBodyStrength))
 			.force("collide", collide)

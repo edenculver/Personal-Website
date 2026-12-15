@@ -5,7 +5,7 @@
 ## Update Live Site
 
 ```bash
-cd /var/www/Personal-Website/edenculver/
+cd /var/www/Personal-Website/
 git pull
 
 # if packages were updated
@@ -62,7 +62,6 @@ sudo pm2 resurrect
 ## Development
 
 ```bash
-cd edenculver
 npm run dev -- --open
 ```
 

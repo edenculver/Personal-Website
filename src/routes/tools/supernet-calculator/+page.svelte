@@ -3,9 +3,6 @@
 	import InputCheckbox from "#lib/components/InputCheckbox.svelte";
 	import IpAddress from "#lib/IpAddress.ts";
 
-	const strictExplanation =
-		"Strict: Summarize without including address space that isn't included in the input addresses. This usually results in multiple supernets.\nLoose: Summarize to one supernet.";
-
 	// load from sessionStorage (client-side only)
 	let savedInput: string = $state(
 		(browser ? (window.sessionStorage.getItem("supernetInput") ?? "") : "") ||
@@ -181,7 +178,10 @@
 				bind:value={inputAddresses}></textarea>
 		</label>
 
-		<label class="mt-6 flex gap-2" title={strictExplanation}>
+		<label
+			class="mt-6 w-fit flex gap-2"
+			title="Strict: Summarize without including address space that isn't included in the input addresses. This usually results in multiple supernets.\nLoose: Summarize to one supernet."
+		>
 			<p>Strict?</p>
 			<InputCheckbox bind:checked={strict} />
 		</label>
