@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { clamp, range } from "$lib/util";
+	import { clamp, range } from "#lib/util.ts";
 	import { untrack } from "svelte";
-	import VsItemSlot from "$lib/components/VsItemSlot.svelte";
+	import VsItemSlot from "#lib/components/VsItemSlot.svelte";
 
 	const alloys = [
 		{

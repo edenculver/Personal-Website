@@ -1,13 +1,13 @@
 <script lang="ts">
-	import BigGrid from "$lib/components/BigGrid.svelte";
-	import emerald from "$lib/assets/emerald.png";
-	import interco from "$lib/assets/interco.png";
-	import legoStarWars from "$lib/assets/legostarwars.png";
-	import LinkCard from "$lib/components/LinkCard.svelte";
-	import router from "$lib/assets/router.svg";
-	import soul from "$lib/assets/soul.png";
-	import steamEngine from "$lib/assets/steam_engine.png";
-	import triad from "$lib/assets/triad.svg";
+	import BigGrid from "#lib/components/BigGrid.svelte";
+	import emerald from "#lib/assets/emerald.png";
+	import interco from "#lib/assets/interco.png";
+	import legoStarWars from "#lib/assets/legostarwars.png";
+	import LinkCard from "#lib/components/LinkCard.svelte";
+	import router from "#lib/assets/router.svg";
+	import soul from "#lib/assets/soul.png";
+	import steamEngine from "#lib/assets/steam_engine.png";
+	import triad from "#lib/assets/triad.svg";
 
 	const allGreetings = [
 		"Hi! I'm Eden (she/her).",

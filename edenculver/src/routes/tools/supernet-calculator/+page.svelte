@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { browser } from "$app/environment";
-	import InputCheckbox from "$lib/components/InputCheckbox.svelte";
-	import IpAddress from "$lib/IpAddress";
+	import { browser } from "$app/env";
+	import InputCheckbox from "#lib/components/InputCheckbox.svelte";
+	import IpAddress from "#lib/IpAddress.ts";
 
 	const strictExplanation =
 		"Strict: Summarize without including address space that isn't included in the input addresses. This usually results in multiple supernets.\nLoose: Summarize to one supernet.";
@@ -12,7 +12,7 @@
 			"192.168.1.0/24\n192.168.2.0/24\n192.168.3.0 255.255.255.0",
 	);
 	let strict: boolean = $state(
-		browser ? window.sessionStorage.getItem("supernetStrict") === "true" : true,
+		browser ? window.sessionStorage.getItem("supernetStrict") !== "false" : true,
 	);
 
 	let inputAddresses: string = $state(savedInput);

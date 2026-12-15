@@ -1,11 +1,11 @@
 <script lang="ts">
 	import * as d3 from "d3";
 	import Bars3 from "svelte-heros-v2/Bars3.svelte";
-	import LeitmotifInfo from "$lib/components/LeitmotifInfo.svelte";
+	import LeitmotifInfo from "#lib/components/LeitmotifInfo.svelte";
 	import { onMount } from "svelte";
-	import SongInfo from "$lib/components/SongInfo.svelte";
+	import SongInfo from "#lib/components/SongInfo.svelte";
 	import type { PageProps } from "./$types";
-	import Audio from "$lib/components/Audio.svelte";
+	import Audio from "#lib/components/Audio.svelte";
 
 	let { data }: PageProps = $props();
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import BattlePack from "$lib/components/BattlePack.svelte";
+	import BattlePack from "#lib/components/BattlePack.svelte";
 	import type { PageProps } from "./$types";
 
 	let { data }: PageProps = $props();

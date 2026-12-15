@@ -1,14 +1,12 @@
 import { Pool } from "pg";
-import { DB_USERNAME } from "$env/static/private";
-import { DB_PASSWORD } from "$env/static/private";
-import { env } from "$env/dynamic/private";
+import { DB_USERNAME, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME } from "$app/env/private";
 
 const db = new Pool({
 	user: DB_USERNAME,
 	password: DB_PASSWORD,
-	host: env.DB_HOST || "localhost",
-	port: Number(env.DB_PORT) || 5432,
-	database: env.DB_NAME || "edenculverdb",
+	host: DB_HOST || "localhost",
+	port: Number(DB_PORT) || 5432,
+	database: DB_NAME || "edenculverdb",
 });
 
 export default db;

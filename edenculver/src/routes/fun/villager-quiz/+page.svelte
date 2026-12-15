@@ -1,7 +1,7 @@
 <script lang="ts">
-	import bank from "$lib/villager_quiz.json";
-	import click_stereo from "$lib/assets/click_stereo.ogg";
-	import McButton from "$lib/components/McButton.svelte";
+	import bank from "#lib/villager_quiz.json";
+	import click_stereo from "#lib/assets/click_stereo.ogg";
+	import McButton from "#lib/components/McButton.svelte";
 
 	let audioPlayer: HTMLAudioElement;
 	let qIndex = $state(-1);

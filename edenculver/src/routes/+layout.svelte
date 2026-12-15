@@ -1,11 +1,11 @@
 <script lang="ts">
 	import "../app.css";
-	import { browser } from "$app/environment";
+	import { browser } from "$app/env";
 	import ChevronDoubleLeft from "svelte-heros-v2/ChevronDoubleLeft.svelte";
 	import ChevronDoubleRight from "svelte-heros-v2/ChevronDoubleRight.svelte";
-	import favicon from "$lib/assets/icons/favicon.svg";
-	import Icon from "$lib/components/Icon.svelte";
-	import Nav from "$lib/components/Nav.svelte";
+	import favicon from "#lib/assets/icons/favicon.svg";
+	import Icon from "#lib/components/Icon.svelte";
+	import Nav from "#lib/components/Nav.svelte";
 	import { page } from "$app/state";
 
 	let { children } = $props();
@@ -68,7 +68,11 @@
 				? 'overflow-y-auto'
 				: undefined}"
 		>
-			<div class="min-h-0 text-sm lg:text-base flex-1">
+			<div
+				class="{(page.data.scrollable ?? true)
+					? undefined
+					: 'min-h-0'} text-sm lg:text-base flex-1"
+			>
 				{@render children()}
 			</div>
 

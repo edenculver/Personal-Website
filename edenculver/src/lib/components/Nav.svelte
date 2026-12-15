@@ -5,8 +5,8 @@
 	import Fire from "svelte-heros-v2/Fire.svelte";
 	import Flag from "svelte-heros-v2/Flag.svelte";
 	import MusicalNote from "svelte-heros-v2/MusicalNote.svelte";
-	import NavDrawer from "$lib/components/NavDrawer.svelte";
-	import NavItem from "$lib/components/NavItem.svelte";
+	import NavDrawer from "#lib/components/NavDrawer.svelte";
+	import NavItem from "#lib/components/NavItem.svelte";
 	import ServerStack from "svelte-heros-v2/ServerStack.svelte";
 	import Share from "svelte-heros-v2/Share.svelte";
 	import UserGroup from "svelte-heros-v2/UserGroup.svelte";

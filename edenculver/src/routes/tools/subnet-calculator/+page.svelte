@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { browser } from "$app/environment";
-	import Button from "$lib/components/Button.svelte";
-	import IpAddress from "$lib/IpAddress";
+	import { browser } from "$app/env";
+	import Button from "#lib/components/Button.svelte";
+	import IpAddress from "#lib/IpAddress.ts";
 
 	// load from sessionStorage (client-side only)
 	let savedInput: string = $state(

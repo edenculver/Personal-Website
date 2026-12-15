@@ -1,9 +1,9 @@
 <script lang="ts">
-	import InputCheckbox from "$lib/components/InputCheckbox.svelte";
-	import InputColor from "$lib/components/InputColor.svelte";
-	import InputNumber from "$lib/components/InputNumber.svelte";
-	import InputText from "$lib/components/InputText.svelte";
-	import SignalFlag from "$lib/components/SignalFlag.svelte";
+	import InputCheckbox from "#lib/components/InputCheckbox.svelte";
+	import InputColor from "#lib/components/InputColor.svelte";
+	import InputNumber from "#lib/components/InputNumber.svelte";
+	import InputText from "#lib/components/InputText.svelte";
+	import SignalFlag from "#lib/components/SignalFlag.svelte";
 
 	let message = $state("");
 	let w = $state(100);

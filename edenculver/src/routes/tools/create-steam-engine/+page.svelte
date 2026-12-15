@@ -1,10 +1,10 @@
 <script lang="ts">
-	import blaze from "$lib/assets/blaze.png";
-	import blaze_idle from "$lib/assets/blaze_idle.png";
-	import blaze_super from "$lib/assets/blaze_super.png";
-	import Button from "$lib/components/Button.svelte";
-	import InputRadio from "$lib/components/InputRadio.svelte";
-	import { range } from "$lib/util";
+	import blaze from "#lib/assets/blaze.png";
+	import blaze_idle from "#lib/assets/blaze_idle.png";
+	import blaze_super from "#lib/assets/blaze_super.png";
+	import Button from "#lib/components/Button.svelte";
+	import InputRadio from "#lib/components/InputRadio.svelte";
+	import { range } from "#lib/util.ts";
 
 	// size
 	let width = $state(2);
