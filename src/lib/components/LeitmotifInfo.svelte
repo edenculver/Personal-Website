@@ -24,8 +24,8 @@
 			src="/images/leitmotifs/{name.replace('?', '')}.png"
 			bind:naturalWidth={naturalW}
 			bind:naturalHeight={naturalH}
-			width={naturalW * 3}
-			height={naturalH * 3}
+			width={naturalW * 4}
+			height={naturalH * 4}
 			alt="Sprite representing {name}."
 		/>
 		{#if subleitmotifs}

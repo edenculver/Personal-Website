@@ -13,7 +13,7 @@
 		piece_count?: number;
 		msrp?: string;
 		source: Source;
-		minifigs: Minifig[];
+		minifigs?: Minifig[];
 	}
 	interface Props {
 		battlePack: BattlePack;
@@ -72,6 +72,10 @@
 	]);
 
 	function getTotalMinifigs() {
+		if (!battlePack.minifigs) {
+			return 0;
+		}
+
 		let totalMinifigs = 0;
 		battlePack.minifigs.forEach((minifig) => {
 			totalMinifigs += minifig.count;

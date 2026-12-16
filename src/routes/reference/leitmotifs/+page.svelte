@@ -17,7 +17,7 @@
 	const reheatAlpha = 0.5;
 	const collideIterations = 1;
 	const manyBodyStrength = -100;
-	const linkDistance = 40;
+	const linkDistance = 35;
 	const linkStrength = 1;
 	const linkIterations = 2;
 	const holdTime = 2000; // how long to wait after load before alpha decay starts

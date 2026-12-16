@@ -11,3 +11,5 @@ export const load: PageLoad = async ({ data }) => {
 		links: data.links,
 	};
 };
+
+export const ssr = false;
