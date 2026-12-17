@@ -19,7 +19,7 @@
 </script>
 
 <nav
-	class="border-r border-graylight dark:border-graydark w-40 lg:w-64 bg-graylight2 dark:bg-graydark2 flex flex-col"
+	class="border-r border-graylight dark:border-graydark bg-graylight2 dark:bg-graydark2 flex flex-col"
 	hidden={!expanded}
 >
 	<NavDrawer title="Tools">

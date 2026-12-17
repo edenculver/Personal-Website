@@ -17,7 +17,7 @@
 <a
 	class="{thisIsCurrentPage
 		? 'bg-graylight dark:bg-graydark'
-		: ''} hover:bg-graylight dark:hover:bg-graydark px-3 py-2 {bold
+		: ''} hover:bg-graylight dark:hover:bg-graydark py-2 pl-3 pr-4 {bold
 		? 'font-bold'
 		: 'text-sm'} no-underline flex gap-2 items-center duration-100"
 	{href}

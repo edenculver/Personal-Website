@@ -166,7 +166,7 @@
 </script>
 
 <div class="m-10 min-w-0 flex flex-col gap-10 lg:items-start">
-	<div>
+	<div class="flex flex-col lg:items-start">
 		<label>
 			<p>IP addresses with CIDR or mask:</p>
 			<textarea
@@ -193,7 +193,7 @@
 		</div>
 	</div>
 
-	<div class="min-w-0 w-full overflow-x-auto">
+	<div class="min-w-0 w-full flex flex-col lg:items-start overflow-x-auto">
 		<table>
 			<tbody>
 				{#each tableRows as row}
