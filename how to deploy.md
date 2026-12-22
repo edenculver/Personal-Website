@@ -82,7 +82,6 @@ server {
 		proxy_redirect off;
 	}
 }
-
 ```
 
 - Make sure to change the SSL paths if needed

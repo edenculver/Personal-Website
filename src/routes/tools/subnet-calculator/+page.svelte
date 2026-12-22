@@ -23,7 +23,7 @@
 	let addressSpaceType: string = $state("");
 
 	let tableRows = $derived([
-		{ label: "IP address", text: networkPrefix },
+		{ label: "IP address", text: address },
 		{ label: "Network prefix", text: networkPrefix },
 		{ label: "Host address range", text: addressRange },
 		{ label: "Broadcast address", text: broadcastAddress },

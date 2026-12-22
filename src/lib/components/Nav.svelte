@@ -1,7 +1,7 @@
 <script lang="ts">
 	import BookOpen from "svelte-heros-v2/BookOpen.svelte";
 	import CircleStack from "svelte-heros-v2/CircleStack.svelte";
-	import Cog8Tooth from "svelte-heros-v2/Cog8Tooth.svelte";
+	import Cloud from "svelte-heros-v2/Cloud.svelte";
 	import Fire from "svelte-heros-v2/Fire.svelte";
 	import Flag from "svelte-heros-v2/Flag.svelte";
 	import MusicalNote from "svelte-heros-v2/MusicalNote.svelte";
@@ -60,7 +60,7 @@
 			shortTitle="Steam Engine"
 			href="/tools/create-steam-engine"
 		>
-			<Cog8Tooth variation="mini" />
+			<Cloud variation="mini" />
 		</NavItem>
 	</NavDrawer>
 

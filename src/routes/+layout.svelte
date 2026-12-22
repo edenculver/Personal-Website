@@ -27,22 +27,16 @@
 </script>
 
 <svelte:head>
-	{#if page.data.title}
-		<title>{page.data.title} | edenculver.net</title>
-	{:else}
-		<title>edenculver.net</title>
-	{/if}
-	{#if page.data.description}
-		<meta name="description" content={page.data.description} />
-	{/if}
+	<title>{page.data.title} | edenculver.net</title>
+	<meta name="description" content={page.data.description} />
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
 <div class="h-dvh bg-white dark:bg-black text-black dark:text-white flex flex-col">
-	<header class="p-2 bg-primary text-white dark:text-black flex gap-2 items-center">
+	<header class="p-2 pr-3 bg-primary text-black flex gap-1 items-center">
 		<button
 			onclick={toggleNav}
-			class="rounded-sm hover:bg-primarydark p-2 duration-100 cursor-pointer"
+			class="active:scale-95 rounded-md hover:bg-primarydark p-2 duration-100 cursor-pointer"
 		>
 			{#if navExpanded}
 				<ChevronDoubleLeft />
@@ -55,9 +49,9 @@
 			<Icon classes="w-10" />
 		</a>
 
-		<h1 class="ml-1 text-lg lg:text-xl font-bold flex-1">{page.data.title}</h1>
+		<h1 class="ml-2 text-lg lg:text-xl font-bold flex-1">{page.data.title}</h1>
 
-		<a href="/" class="mr-1 lg:text-lg">edenculver.net</a>
+		<a href="/" class="lg:text-lg">edenculver.net</a>
 	</header>
 
 	<div class="min-h-0 flex-1 flex">

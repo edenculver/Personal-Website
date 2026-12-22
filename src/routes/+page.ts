@@ -1,5 +1,6 @@
 export const load = () => {
 	return {
-		description: "The homepage of edenculver.net.",
+		title: "Home",
+		description: "The homepage of edenculver.net, the personal website of Eden Culver.",
 	};
 };

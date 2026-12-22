@@ -117,7 +117,7 @@
 								<td class="border border-graylight dark:border-graydark">
 									<button
 										class="w-full {root === noteName + accidental
-											? 'bg-primary hover:bg-primarydark text-white dark:text-black'
+											? 'bg-primary hover:bg-primarydark text-black'
 											: wrapPitch(getPitch(root)) ===
 												  wrapPitch(getPitch(noteName + accidental))
 												? 'bg-secondary hover:bg-secondarydark text-white'
@@ -169,7 +169,7 @@
 							<td class="border border-graylight dark:border-graydark">
 								<button
 									class="w-full {third1Quality === 3
-										? 'bg-primary hover:bg-primarydark text-white dark:text-black'
+										? 'bg-primary hover:bg-primarydark text-black'
 										: 'bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark'} p-3 duration-100 cursor-pointer"
 									onclick={() => (third1Quality = 3)}
 								>
@@ -189,7 +189,7 @@
 							<td class="border border-graylight dark:border-graydark">
 								<button
 									class="w-full {third2Quality === 3
-										? 'bg-primary hover:bg-primarydark text-white dark:text-black'
+										? 'bg-primary hover:bg-primarydark text-black'
 										: 'bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark'} p-3 duration-100 cursor-pointer"
 									onclick={() => (third2Quality = 3)}
 								>
@@ -210,7 +210,7 @@
 								<td class="border border-graylight dark:border-graydark">
 									<button
 										class="w-full {third3Quality === 3
-											? 'bg-primary hover:bg-primarydark text-white dark:text-black'
+											? 'bg-primary hover:bg-primarydark text-black'
 											: 'bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark'} p-3 duration-100 cursor-pointer"
 										onclick={() => (third3Quality = 3)}
 									>
@@ -233,7 +233,7 @@
 							<td class="border border-graylight dark:border-graydark">
 								<button
 									class="w-full {third1Quality === 4
-										? 'bg-primary hover:bg-primarydark text-white dark:text-black'
+										? 'bg-primary hover:bg-primarydark text-black'
 										: 'bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark'} p-3 duration-100 cursor-pointer"
 									onclick={() => (third1Quality = 4)}
 								>
@@ -243,7 +243,7 @@
 							<td class="border border-graylight dark:border-graydark">
 								<button
 									class="w-full {third2Quality === 4
-										? 'bg-primary hover:bg-primarydark text-white dark:text-black'
+										? 'bg-primary hover:bg-primarydark text-black'
 										: 'bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark'} p-3 duration-100 cursor-pointer"
 									onclick={() => (third2Quality = 4)}
 								>
@@ -254,7 +254,7 @@
 								<td class="border border-graylight dark:border-graydark">
 									<button
 										class="w-full {third3Quality === 4
-											? 'bg-primary hover:bg-primarydark text-white dark:text-black'
+											? 'bg-primary hover:bg-primarydark text-black'
 											: 'bg-graylight2 dark:bg-graydark2 hover:bg-graylight dark:hover:bg-graydark'} p-3 duration-100 cursor-pointer"
 										onclick={() => (third3Quality = 4)}
 									>
